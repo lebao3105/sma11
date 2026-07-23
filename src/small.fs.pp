@@ -1,0 +1,185 @@
+{$I fs.inc}
+
+implementation
+
+uses
+    sysutils,
+    strutils,
+    dateutils,
+    small.base
+    ;
+
+{$I unix/fs.pp}
+
+{ TPathEnumerator }
+
+constructor TPathEnumerator.Create(const path: string);
+begin
+    Update(path);
+end;
+
+class operator TPathEnumerator.in(const s: TPathEnumerator; const component: string): bool;
+begin
+    return(component in s.splits);
+end;
+
+retn TPathEnumerator.Update(const path: string);
+begin
+    splits := SplitString(path, '/\');
+    if splits[0] = '' then
+        splits[0] := DirectorySeparator;
+    idx := -1;
+end;
+
+fn TPathEnumerator.GetComponent(const i: sizeint): string;
+begin
+    return(splits[i]);
+end;
+
+fn TPathEnumerator.GetCurrent: string;
+begin
+    return(splits[idx]);
+end;
+
+fn TPathEnumerator.MoveNext: bool;
+begin
+    Result := (idx + 1) <= High(splits);
+    if Result then idx += 1;
+end;
+
+fn TPathEnumerator.GetSz: sizeint;
+begin
+    return(length(splits));
+end;
+
+retn TPathEnumerator.Reset;
+begin
+    idx := -1;
+end;
+
+{ TFSProperties }
+
+constructor TFSProperties.Create(const p: string);
+begin
+    SetPath(p);
+    pathIterator := TPathEnumerator.Create(target);
+end;
+
+fn TFSProperties.GetPath: string;
+begin
+    Result := target;
+end;
+
+retn TFSProperties.SetPath(const p: string);
+var temp: string;
+begin
+    temp := trim(p);
+    Assert(temp <> '', 'Empty path given to TFSProperties.SetPath');
+    target := temp;
+    dirIterator.target := @target;
+    pathIterator.Update(temp);
+    PopulateFSInfo;
+end;
+
+fn TFSProperties.HasPermission(const scope: EPermissionScope; const flag: byte): bool;
+begin
+    return((perms[uint8(scope)] and flag) <> 0);
+end;
+
+fn TFSProperties.Size: qword;
+begin
+    return(sz);
+end;
+
+fn TFSProperties.LastAccessTime: TDateTime;
+begin
+    return(lat);
+end;
+
+fn TFSProperties.LastModifyTime: TDateTime;
+begin
+    return(lmt);
+end;
+
+fn TFSProperties.Kind: EFSEntityKind;
+begin
+    return(kd);
+end;
+
+fn TFSProperties.SymlinkPointsTo: string;
+begin
+    return(symlinktarget);
+end;
+
+fn TFSProperties.GroupID: cardinal;
+begin
+    return(gid);
+end;
+
+fn TFSProperties.UserID: cardinal;
+begin
+    return(uid);
+end;
+
+fn TFSProperties.GetEnumerator: TPathEnumerator;
+begin
+    return(pathIterator);
+end;
+
+fn TFSProperties.GetDirEnumerator: IteratorWrapper;
+begin
+    return(dirIterator);
+end;
+
+fn TFSProperties.IteratorWrapper.GetEnumerator: TDirEnumerator;
+begin
+    return(TDirEnumerator.Create(target^));
+end;
+
+{ Global functions }
+
+fn IOResultToString: string;
+begin
+    case IOResult of
+        0:   Result := '';
+
+        // DOS Errors
+        2:   Result := ERR_FILE_NOT_FOUND;
+        3:   Result := ERR_PATH_NOT_FOUND;
+        4:   Result := ERR_TOO_MANY_OPEN_FILES;
+        5:   Result := ERR_ACCESS_DENIED;
+        6:   Result := ERR_INVALID_FILE_HANDLE;
+        12:  Result := ERR_INVALID_FILE_ACCESS;
+        15:  Result := ERR_INVALID_DISK_NUMBER;
+        16:  Result := ERR_CANNOT_REMOVE_DIR;
+        17:  Result := ERR_CANNOT_RENAME_VOLUMES;
+
+        // I/O Errors
+        100: Result := ERR_DISK_READ;
+        101: Result := ERR_DISK_WRITE;
+        102: Result := ERR_FILE_NOT_ASSIGNED;
+        103: Result := ERR_FILE_NOT_OPEN;
+        104: Result := ERR_FILE_NOT_OPEN_INPUT;
+        105: Result := ERR_FILE_NOT_OPEN_OUTPUT;
+        106: Result := ERR_INVALID_NUMBER;
+
+        // Fatal Errors
+        150: Result := ERR_WRITE_PROTECTED;
+        151: Result := ERR_UNKNOWN_DEVICE;
+        152: Result := ERR_DRIVE_NOT_READY;
+        153: Result := ERR_UNKNOWN_COMMAND;
+        154: Result := ERR_CRC_CHECK_FAILED;
+        155: Result := ERR_INVALID_DRIVE;
+        156: Result := ERR_SEEK_ERROR;
+        157: Result := ERR_INVALID_MEDIA_TYPE;
+        158: Result := ERR_SECTOR_NOT_FOUND;
+        159: Result := ERR_PRINTER_OUT_OF_PAPER;
+        160: Result := ERR_DEVICE_WRITE;
+        161: Result := ERR_DEVICE_READ;
+        162: Result := ERR_HARDWARE_FAILURE;
+    else
+        Result := Format(ERR_UNKNOWN_IO_RESULT, [IOResult]);
+    end;
+end;
+
+end.

@@ -1,0 +1,57 @@
+test*
+*.exe
+*.o
+*.ppu
+*.res
+a.out
+
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.log
+
+fpcmade*
+Package.fpc
+
+build
+!.gitkeep
+
+fpcdebug*
+*.db
+.vs/
+
+# XMake
+compile_commands.json
+.xmake
+.cache
+
+# Settings for IDEs
+.vscode/
+.zed/
+
+# i18n
+*.mo
+*.rsj
+
+# Backup files
+*~
+*.bak
+
+# Man pages
+*.man
+*.1
+*.7
+
+# Documents
+*.html
+*.css
+*.js
+*.gif
+
+# Unicode subtarget
+fpc-unicodertl.cfg
+
+# Extra build args
+extra.cfg
