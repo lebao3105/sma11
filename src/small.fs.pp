@@ -9,7 +9,13 @@ uses
     small.base
     ;
 
-{$I unix/fs.pp}
+{$ifdef UNIX}
+    {$I unix/fs.pp}
+{$elseif defined(WINDOWS)}
+    {$I win/fs.pp}
+{$else}
+    {$fatal Unsupported OS!}
+{$endif}
 
 { TPathEnumerator }
 
@@ -79,6 +85,32 @@ begin
     dirIterator.target := @target;
     pathIterator.Update(temp);
     PopulateFSInfo;
+end;
+
+fn TFSProperties.GetName: string;
+begin
+    return(pathIterator[pathIterator.NumberOfComponents - 1]);
+end;
+
+fn TFSProperties.GetRoot: string;
+begin
+    if IsAbsolute then return(pathIterator[0])
+    else return('');
+end;
+
+fn TFSProperties.GetFileExt: string;
+var splits: specialize TArray<string>;
+begin
+    if not ContainsText('.', GetName) then return('');
+    splits := SplitString(GetName, '.');
+    return(specialize ArrayGetFromEnd<string>(splits, 0));
+end;
+
+fn TFSProperties.IsAbsolute(const strict: bool): bool;
+begin
+    // TODO: Fix this sickass algo
+    if strict then return(ContainsText('./', Path) or ContainsText('.\', Path))
+    else return(StartsText('./', Path) or StartsText('.\', Path) or StartsText('..', Path));
 end;
 
 fn TFSProperties.HasPermission(const scope: EPermissionScope; const flag: byte): bool;

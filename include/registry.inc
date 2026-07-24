@@ -1,7 +1,8 @@
 unit small.registry;
-{<A wrapper of Windows's registry system.
-  FCL-Registry exists, but is object-oriented (which CC does not use)
-  and does more than what CC needs right now.}
+{<A wrapper of Windows's registry system.}
+{$ifndef WINDOWS}
+{$fatal This unit is made for Windows}
+{$endif}
 
 {$modeswitch defaultparameters}
 

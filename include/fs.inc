@@ -1,7 +1,7 @@
 unit small.fs;
 {<
     File system-related tasks:
-    * (Recursively or not) iterate directories
+    * Iterate directories
     * stat() an entity (a file / folder / etc)
 }
 {$modeswitch class}
@@ -108,7 +108,7 @@ type
         end;
 
 	private
-		target: string;
+        target: string;
         perms: array[0..2] of byte;
         sz: qword;
         lat, lmt: TDateTime;
@@ -121,12 +121,33 @@ type
         fn GetPath: string;
         retn SetPath(const p: string);
 
+        fn GetName: string;
+        fn GetRoot: string;
+        fn GetFileExt: string;
+
 	public
 	    constructor Create(const p: string);
 	    retn PopulateFSInfo;
 
 		{ Obvious. }
-		property Path: string read GetPath write SetPath; // TODO: Modifiable path components
+		property Path: string read GetPath write SetPath;
+
+        // TODO: Modifiable path components
+        // Ones below are properties. That is intentional,
+        // as setters will be available later.
+
+        { The last component of the path, including file extension if any. }
+        property Name: string read GetName;
+
+        { The root directory - available if the path is absolute. }
+        property Root: string read GetRoot;
+
+        { The file extension, NOT including the leading dot. }
+        property Extension: string read GetFileExt;
+
+        { Returns whether the path has leading dots (./ and ../).
+          If strict is true, check for dots across the path. }
+        fn IsAbsolute(const strict: bool): bool;
 
 		{ Obvious. }
 	    fn HasPermission(const scope: EPermissionScope; const flag: byte): bool;
@@ -165,8 +186,10 @@ type
 { Returns the absolute path name that points to file_name, with no
   . and .. and symlinks being involved. Returns a pointer to the
   buffer containing the generated pathname upon successful operation.
-  Ortherwise, errno will be set and the result is Nil. }
+  Otherwise, errno will be set and the result is Nil. }
+{$ifdef UNIX}
 fn RealPath(const file_name: pchar; resolved_name: pchar): pchar; external 'libc' name 'realpath';
+{$endif}
 
 { Gets the type of the entity. }
 fn GetFSEntityType(const p: string): EFSEntityKind;

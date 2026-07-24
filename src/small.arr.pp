@@ -1,0 +1,30 @@
+{$I arr.inc}
+
+implementation
+
+generic retn ArrayAppend<T>(var arr: specialize TArray<T>; const val: T);
+begin
+    SetLength(arr, Length(arr) + 1);
+    arr[High(arr)] := val;
+end;
+
+generic retn ArrayForEach<T>(arr: specialize TArray<T>; const func: specialize FArrayForEachCallback<T>);
+var item: T;
+begin
+    for item in arr do
+        if func(item) then break;
+end;
+
+generic retn ArrayForEachIndex<T>(arr: specialize TArray<T>; const func: specialize FArrayForEachIndexCallback<T>);
+var i: qword;
+begin
+    for i := Low(arr) to High(arr) do
+        if func(i, arr[i]) then break;
+end;
+
+generic fn ArrayGetFromEnd<T>(const arr: specialize TArray<T>; const idx: sizeint): T;
+begin
+    return(arr[High(arr) - idx]);
+end;
+
+end.

@@ -11,14 +11,11 @@ uses windows; // DWORD and SetLastError
 {$endif}
 
 type
-	{ What TResult brings. }
-	EResultKind = (OK, ERROR);
-
 	{ Record indicating result of an operation.
 	  The result can be the expected type (T), or an exception (E). }
 	generic TResult<T, E> = record
 	private
-		Kind: EResultKind;
+		IsNotOK: bool; // lol
 		Value: T;
 		Error: E;
 
@@ -43,9 +40,6 @@ type
        	class operator Explicit(val: E): specialize TResult<T, E>;
 	end;
 
-	{ Alias to array of T. }
-	generic TArray<T> = array of T;
-
 	{ Record indicating result of an operation.
 	  It can be the expected type (T) or empty. }
 	generic TOptional<T> = record
@@ -61,8 +55,6 @@ type
        	class operator Explicit(val: T): specialize TOptional<T>;
 	end;
 
-	generic FArrayForEachCallback<T> = reference to fn(item: T): bool;
-	generic FArrayForEachIndexCallback<T> = reference to fn(const index: int; item: T): bool;
 
 { Returns trueVal if val is true, falseVal otherwise.
   Fact: This exists in sysutils as well (just found it out)
@@ -71,19 +63,6 @@ type
   There are other overloads of IfThen in RTL. Should they remove all of that,
   and should system unit contain generics at all? }
 generic fn IfThenElse<T>(val: bool; const trueVal, falseVal: T): T;
-
-{ Append val into arr. }
-generic retn ArrayAppend<T>(var arr: specialize TArray<T>; const val: T);
-
-{ For each element in arr, run func }
-generic retn ArrayForEach<T>(
-	arr: specialize TArray<T>;
-	const func: specialize FArrayForEachCallback<T>);
-
-{ Same as ArrayForEach, but with the current item index being passed into func. }
-generic retn ArrayForEachIndex<T>(
-	arr: specialize TArray<T>;
-	const func: specialize FArrayForEachIndexCallback<T>);
 
 { Converts val to a thousands-separated string. }
 fn BigNumberToSeparatedStr(const val: QWord): string;

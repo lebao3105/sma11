@@ -25,24 +25,24 @@ end;
 
 fn TResult.IsOK: bool; inline;
 begin
-    IsOK := Kind = EResultKind.OK;
+    IsOK := not IsNotOK;
 end;
 
 fn TResult.IsError: bool; inline;
 begin
-    IsError := Kind = EResultKind.ERROR;
+    IsError := IsNotOK;
 end;
 
 constructor TResult.Ok(const val: T);
 begin
 	Value := val;
-	Kind := EResultKind.OK;
+	IsNotOK := false;
 end;
 
 constructor TResult.Err(const val: E);
 begin
 	Error := val;
-	Kind := EResultKind.ERROR;
+	IsNotOK := true;
 end;
 
 class operator TResult.:=(val: T): specialize TResult<T, E>;
@@ -117,26 +117,6 @@ begin
         Result := trueVal
     else
         Result := falseVal;
-end;
-
-generic retn ArrayAppend<T>(var arr: specialize TArray<T>; const val: T);
-begin
-	SetLength(arr, Length(arr) + 1);
-	arr[High(arr)] := val;
-end;
-
-generic retn ArrayForEach<T>(arr: specialize TArray<T>; const func: specialize FArrayForEachCallback<T>);
-var item: T;
-begin
-    for item in arr do
-        if func(item) then break;
-end;
-
-generic retn ArrayForEachIndex<T>(arr: specialize TArray<T>; const func: specialize FArrayForEachIndexCallback<T>);
-var i: qword;
-begin
-    for i := Low(arr) to High(arr) do
-        if func(i, arr[i]) then break;
 end;
 
 retn TODO;

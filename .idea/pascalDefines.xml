@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PascalDefinesSettings">
+    <userDefines>
+      <Entry>
+        <option name="name" value="retn" />
+        <option name="value" value="procedure" />
+      </Entry>
+      <Entry>
+        <option name="name" value="fn" />
+        <option name="value" value="function" />
+      </Entry>
+      <Entry>
+        <option name="name" value="bool" />
+        <option name="value" value="boolean" />
+      </Entry>
+      <Entry>
+        <option name="name" value="int" />
+        <option name="value" value="integer" />
+      </Entry>
+      <Entry>
+        <option name="name" value="return" />
+        <option name="value" value="exit" />
+      </Entry>
+    </userDefines>
+  </component>
+</project>
