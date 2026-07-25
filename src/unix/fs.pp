@@ -74,7 +74,8 @@ end;
 
 destructor TDirEnumerator.Destroy;
 begin
-    fpCloseDir(dir^);
+    if dir <> nil then
+        fpCloseDir(dir^);
 end;
 
 fn TDirEnumerator.GetCurrent: string;

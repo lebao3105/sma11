@@ -83,7 +83,7 @@ type
    	end;
 
     { Directory iterator. }
-   	TDirEnumerator = record//(TInterfacedObject, IEnumerator)
+   	TDirEnumerator = class//(TInterfacedObject, IEnumerator)
    	private
         {$ifdef UNIX}
         dir: pDIR;
@@ -102,10 +102,14 @@ type
    	end;
 
 	{ Represents a file system entity. }
-	TFSProperties = record//(TInterfacedObject, IEnumerable)
+	TFSProperties = class//(TInterfacedObject, IEnumerable)
 	private
         type IteratorWrapper = record
-            target: ^string;
+        private
+            it: TDirEnumerator;
+
+        public
+            retn Recreate(const target: string);
             fn GetEnumerator: TDirEnumerator;
         end;
 
@@ -121,14 +125,15 @@ type
         pathIterator: TPathEnumerator;
 
         fn GetPath: string;
-        retn SetPath(const p: string);
+        retn SetPath(const p: string; const repopulate: bool = true);
 
         fn GetName: string;
         fn GetRoot: string;
         fn GetFileExt: string;
 
 	public
-	    constructor Create(const p: string);
+	    constructor Create(const p: string; const repopulate: bool = true);
+        destructor Destroy;
 	    retn PopulateFSInfo;
 
 		{ Obvious. }

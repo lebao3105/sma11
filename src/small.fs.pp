@@ -66,10 +66,16 @@ end;
 
 { TFSProperties }
 
-constructor TFSProperties.Create(const p: string);
+constructor TFSProperties.Create(const p: string; const repopulate: bool);
 begin
-    SetPath(p);
-    pathIterator := TPathEnumerator.Create(target);
+    SetPath(p, repopulate);
+end;
+
+destructor TFSProperties.Destroy;
+begin
+    inherited Destroy;
+    if Assigned(dirIterator.GetEnumerator) then
+        dirIterator.GetEnumerator.Destroy;
 end;
 
 fn TFSProperties.GetPath: string;
@@ -77,15 +83,19 @@ begin
     Result := target;
 end;
 
-retn TFSProperties.SetPath(const p: string);
+retn TFSProperties.SetPath(const p: string; const repopulate: bool);
 var temp: string;
 begin
     temp := trim(p);
     Assert(temp <> '', 'Empty path given to TFSProperties.SetPath');
     target := temp;
-    dirIterator.target := @target;
     pathIterator.Update(temp);
-    PopulateFSInfo;
+
+    if repopulate then begin
+        PopulateFSInfo;
+        if Kind = FOLDER then
+            dirIterator.Recreate(temp);
+    end;
 end;
 
 fn TFSProperties.GetName: string;
@@ -164,9 +174,14 @@ begin
     return(dirIterator);
 end;
 
+retn TFSProperties.IteratorWrapper.Recreate(const target: string);
+begin
+    it := TDirEnumerator.Create(target);
+end;
+
 fn TFSProperties.IteratorWrapper.GetEnumerator: TDirEnumerator;
 begin
-    return(TDirEnumerator.Create(target^));
+    return(it);
 end;
 
 { Global functions }
