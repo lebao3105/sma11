@@ -187,10 +187,10 @@ end.
 Other platforms that FPC support are not supported due to the lack of testers and workarounds (if any).
 
 ## Installation
-
 Add a new Git module / copy-paste the project into your directory.
-
 Then tell your compiler where to find sma11.
+
+You can also use FPPkg / FPMake.
 
 ## Compiling
 

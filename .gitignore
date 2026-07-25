@@ -4,14 +4,14 @@ test*
 *.ppu
 *.res
 a.out
-
+*.dbg
 *.a
 *.lib
 *.dll
 *.so
 *.dylib
 *.log
-
+manifest.xml
 fpcmade*
 Package.fpc
 
