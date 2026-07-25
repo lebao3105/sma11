@@ -2,7 +2,6 @@ unit small.base;
 {$modeswitch class}
 {$modeswitch result}
 {$modeswitch advancedrecords}
-{$modeswitch functionreferences}
 
 interface
 

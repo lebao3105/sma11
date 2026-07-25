@@ -1,5 +1,6 @@
 unit small.arr;
 {< Helper functions for arrays.}
+{$modeswitch functionreferences}
 
 interface
 

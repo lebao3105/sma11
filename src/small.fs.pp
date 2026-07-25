@@ -6,7 +6,8 @@ uses
     sysutils,
     strutils,
     dateutils,
-    small.base
+    small.base,
+    small.arr
     ;
 
 {$ifdef UNIX}

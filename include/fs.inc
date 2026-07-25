@@ -9,6 +9,7 @@ unit small.fs;
 {$modeswitch result}
 {$modeswitch properties}
 {$modeSwitch advancedRecords}
+{$modeswitch defaultparameters}
 // {$scopedenums on}
 
 interface
@@ -62,7 +63,7 @@ type
 	  ``` }
    	TPathEnumerator = record//(TInterfacedObject, IEnumerator)
    	private
-   	    splits: array of string;
+        splits: array of string;
         idx: sizeint;
         fn GetComponent(const i: sizeint): string;
         fn GetSz: sizeint;
@@ -147,7 +148,7 @@ type
 
         { Returns whether the path has leading dots (./ and ../).
           If strict is true, check for dots across the path. }
-        fn IsAbsolute(const strict: bool): bool;
+        fn IsAbsolute(const strict: bool = false): bool;
 
 		{ Obvious. }
 	    fn HasPermission(const scope: EPermissionScope; const flag: byte): bool;

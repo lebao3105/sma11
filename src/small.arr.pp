@@ -1,4 +1,4 @@
-{$I arr.inc}
+{$I array.inc}
 
 implementation
 
