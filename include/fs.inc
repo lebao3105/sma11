@@ -34,7 +34,7 @@ type
 	{ Enum of file system entity types. }
 	EFSEntityKind = (
 	    NormalFile = 0,
-		Dir,
+		Folder,
 		Symlink,
 		Pipe,
 	    Socket,
@@ -93,6 +93,7 @@ type
 
    	public
    	    constructor Create(path: string);
+        destructor Destroy;
         fn GetCurrent: string;
         fn MoveNext: bool;
    	    retn Reset;

@@ -100,7 +100,7 @@ Detailed technical documents can be found [here](src/small.getopts.README.md).
 
 Can be configured to use [Windows Console](https://github.com/microsoft/terminal#the-windows-console-host)
 API by *not* defining `USE_VT_SEQ`.
-This adds compatibility with older Windows / terminals without ANSI escape sequences.
+This adds c[small.getopts.help.pp](src/small.getopts.help.pp)ompatibility with older Windows / terminals without ANSI escape sequences.
 
 Works without modifying console, which caused funny outputs.
 (for example, try `uses`ing crt and raising an exception; then watch the traceback)

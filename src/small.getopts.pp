@@ -5,6 +5,7 @@ implementation
 uses
     sysutils, // Format
     i18n,
+    small.arr,
     small.logging,
     small.console
     ;

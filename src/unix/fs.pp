@@ -3,7 +3,7 @@ begin
     case (st^.st_mode and S_IFMT) of
         S_IFBLK: Result := EFSEntityKind.Block;
         S_IFCHR: Result := EFSEntityKind.CharDev;
-        S_IFDIR: Result := EFSEntityKind.Dir;
+        S_IFDIR: Result := EFSEntityKind.Folder;
         S_IFIFO: Result := EFSEntityKind.Pipe;
         S_IFLNK: Result := EFSEntityKind.Symlink;
         S_IFREG: Result := EFSEntityKind.NormalFile;
@@ -70,6 +70,11 @@ begin
     target := path;
     dir := fpOpenDir(target);
     Assert(dir <> nil, Format('opendir() failed: %d', [ fpgeterrno ]));
+end;
+
+destructor TDirEnumerator.Destroy;
+begin
+    fpCloseDir(dir^);
 end;
 
 fn TDirEnumerator.GetCurrent: string;
