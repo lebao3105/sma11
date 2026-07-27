@@ -72,12 +72,12 @@ begin
     // Is this a non-option?
     if (argLen = 1) or (currentArg[1] <> OptSpecifier) or lastArgNeedsAValue then
     begin
-        if lastArgNeedsAValue then begin
+        if not lastArgNeedsAValue then
+            specialize ArrayAppend<ansistring>(NonOpts, currentArg)
+        else begin
             lastArgNeedsAValue := false;
             OptArg := currentArg;
-        end
-        else
-            specialize ArrayAppend<ansistring>(NonOpts, currentArg);
+        end;
 
         inc(optind);
         return(#0);
@@ -194,9 +194,9 @@ begin
         case c of
             'h': begin ShowHelp(true); halt(0); end;
             'V': begin
-                writeln(Format(CC_VERSION_STR, [ {$I %CC_VERSION%} ]));
-                writeln(Format(CC_TARGET_STR, [ {$I %FPCTARGETOS%}, {$I %FPCTARGETCPU%}, {$I %FPCVERSION%} ]));
-                writeln(Format(CC_BUILD_DATE, [ {$I %DATE%}, {$I %TIME%} ]));
+                writeln(Format(VERSION_STR, [ {$I %VERSION%} ]));
+                writeln(Format(TARGET_STR, [ {$I %FPCTARGETOS%}, {$I %FPCTARGETCPU%}, {$I %FPCVERSION%} ]));
+                writeln(Format(BUILD_DATE, [ {$I %DATE%}, {$I %TIME%} ]));
                 halt(0);
             end;
         else
@@ -229,7 +229,7 @@ begin
     j := 0;
 
     ArrayForEachIndex(NonOpts,
-        fn (const indx: smallint; opt: string): bool
+        retn (const indx: smallint; opt: string)
         begin
             if indx mod PAIR_NUM = 0 then
             begin
@@ -239,7 +239,6 @@ begin
 
             resp[i, j] := opt;
             inc(j);
-            return(false);
         end);
 
     return(resp);

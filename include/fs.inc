@@ -14,9 +14,13 @@ unit small.fs;
 
 interface
 
+uses
 {$ifdef UNIX}
-uses baseunix;
+    baseunix
+{$else}
+    windows
 {$endif}
+    ;
 
 const
     { File read permission flag. }
@@ -41,7 +45,8 @@ type
 		Block,
 		CharDev,
 		Door,
-	    StatFailure
+	    StatFailure,
+        Unknown
 	);
 
 	{ Path component enumerator.
@@ -88,12 +93,15 @@ type
         {$ifdef UNIX}
         dir: pDIR;
         entry: pDirent;
+        {$else}
+        hFind: HANDLE;
+        dFind: WIN32_FIND_DATA;
        	{$endif}
         target: string;
 
    	public
    	    constructor Create(path: string);
-        destructor Destroy;
+        destructor Destroy; override;
         fn GetCurrent: string;
         fn MoveNext: bool;
    	    retn Reset;
@@ -123,6 +131,9 @@ type
         symlinktarget: string;
         dirIterator: IteratorWrapper;
         pathIterator: TPathEnumerator;
+        {$ifdef WINDOWS}
+        dwAttrs: DWORD;
+        {$endif}
 
         fn GetPath: string;
         retn SetPath(const p: string; const repopulate: bool = true);
@@ -132,8 +143,8 @@ type
         fn GetFileExt: string;
 
 	public
-	    constructor Create(const p: string; const repopulate: bool = true);
-        destructor Destroy;
+	    constructor Create(const p: string; const populateData: bool = true);
+        destructor Destroy; override;
 	    retn PopulateFSInfo;
 
 		{ Obvious. }
@@ -155,6 +166,15 @@ type
         { Returns whether the path has leading dots (./ and ../).
           If strict is true, check for dots across the path. }
         fn IsAbsolute(const strict: bool = false): bool;
+        
+        { Obvious. }
+        fn IsHidden: bool;
+        
+        {$ifdef WINDOWS}
+        { File attributes. Possible values can be obtained here:
+          https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants }
+        fn Attributes: DWORD;
+        {$endif}
 
 		{ Obvious. }
 	    fn HasPermission(const scope: EPermissionScope; const flag: byte): bool;

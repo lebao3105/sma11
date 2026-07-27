@@ -3,13 +3,13 @@
     {$warn 3177 off} // Uninitialized fields
 
 resourcestring
-    CC_VERSION_STR      = 'Commands-Collection (CC) version %s';
-    CC_TARGET_STR       = 'Built for %s on %s CPU using FPC %s';
-    CC_BUILD_DATE       = 'Built on %s';
+    VERSION_STR         = 'Project version %s';
+    TARGET_STR          = 'Built for %s OS on %s CPU using FPC %s';
+    BUILD_DATE          = 'Built on %s';
     HELP_USAGE          = 'Show this help and exit';
     VERSION_USAGE       = 'Show the version of this program and exit';
     VERBOSE_USAGE       = 'Add verbosity';
-    ARGPAIRS_USAGE      = 'Use pairs of arguments - check cc-argument-pairs(7)';
+    ARGPAIRS_USAGE      = 'Use pairs of arguments - check sma11-argument-pairs(7)';
     UNDOCUMENTED        = '[REDACTED]';
 
     OPT_NEED_VAL        = '%s requires a value';

@@ -66,16 +66,16 @@ end;
 
 { TFSProperties }
 
-constructor TFSProperties.Create(const p: string; const repopulate: bool);
+constructor TFSProperties.Create(const p: string; const populateData: bool);
 begin
-    SetPath(p, repopulate);
+    SetPath(p, populateData);
 end;
 
 destructor TFSProperties.Destroy;
 begin
-    inherited Destroy;
     if Assigned(dirIterator.GetEnumerator) then
         dirIterator.GetEnumerator.Destroy;
+    inherited Destroy;
 end;
 
 fn TFSProperties.GetPath: string;

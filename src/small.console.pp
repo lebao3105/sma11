@@ -4,7 +4,7 @@ implementation
 
 uses
     {$ifdef UNIX}termio,
-    {$else}windows,
+    {$else}windows, ctypes,
     {$endif}
     sysutils
     {$ifndef USE_VT_SEQ}

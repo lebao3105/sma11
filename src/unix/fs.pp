@@ -60,6 +60,11 @@ begin
 end;
 {$pop}
 
+fn TFSProperties.IsHidden: bool;
+begin
+    return(Name.StartsWith('.') and not Name[2] in ['/', '\']);
+end;
+
 retn TFSProperties.SetPermission(const scope: EPermissionScope; const flag: byte);
 begin
     TODO;
