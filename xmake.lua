@@ -1,4 +1,4 @@
-local buildaux = os.projectdir() .. "/../pascal-xmake-aux/"
+local buildaux = os.projectdir() .. "build-aux/"
 
 add_moduledirs(buildaux .. "utils")
 add_repositories("3rd " .. buildaux .. "3rdparty")
