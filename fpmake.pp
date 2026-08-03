@@ -33,10 +33,8 @@ begin
             if not C.EndsWith('.pp') then
                 continue;
 
-            case Defaults.OS of
-                Low(AllWindowsOSes)..High(AllWindowsOSes):
-                    if C.StartsWith('small.registry') then continue;
-            end;
+            if (not (Defaults.OS in AllWindowsOSes)) and
+                C.StartsWith('small.registry') then continue;
 
             T := Targets.AddUnit('src/'+C);
             T.ResourceStrings := True;
