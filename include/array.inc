@@ -1,15 +1,20 @@
 unit small.arr;
 {< Helper functions for arrays.}
-{$modeswitch functionreferences}
+{$if FPC_FULLVERSION >= 30301}
+    {$modeswitch functionreferences}
+    {$define HAS_FN_REFERENCES}
+{$endif}
+{$modeswitch result}
 
 interface
 
 type
     generic TArray<T> = array of T;
-    generic FArrayForEachCallback<T> = reference to fn(item: T): bool;
-    generic FArrayForEachIndexCallback<T> = reference to fn(const index: int; item: T): bool;
-    generic FArrayForEachCallbackSimple<T> = reference to retn(item: T);
-    generic FArrayForEachIndexCallbackSimple<T> = reference to retn(const index: int; item: T);
+    generic FArrayForEachCallback<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} fn(item: T): bool;
+    generic FArrayForEachIndexCallback<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} fn(const index: sizeint; item: T): bool;
+    generic FArrayForEachCallbackSimple<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} retn(item: T);
+    generic FArrayForEachIndexCallbackSimple<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} retn(const index: sizeint; item: T);
+    generic FArrayTakeIfCallback<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} fn(const item: T): bool;
 
 { Append val into arr. }
 generic retn ArrayAppend<T>(var arr: specialize TArray<T>; const val: T);
@@ -37,3 +42,6 @@ generic retn ArrayForEachIndex<T>(
 
 { Same as arr[idx], but from the end of the array. }
 generic fn ArrayGetFromEnd<T>(const arr: specialize TArray<T>; const idx: sizeint): T;
+
+{ Creates an array of T with items from arr that satisfies func. }
+generic fn ArrayTakeIf<T>(const arr: specialize TArray<T>; const func: specialize FArrayTakeIfCallback<T>): specialize TArray<T>;

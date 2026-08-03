@@ -39,4 +39,14 @@ begin
     return(arr[High(arr) - idx]);
 end;
 
+// FIXME: The demo shows a very broken result
+// WHAT
+generic fn ArrayTakeIf<T>(const arr: specialize TArray<T>; const func: specialize FArrayTakeIfCallback<T>): specialize TArray<T>;
+var item: T;
+begin
+    for item in arr do
+        if func(item) then
+            specialize ArrayAppend<T>(Result, item);
+end;
+
 end.
