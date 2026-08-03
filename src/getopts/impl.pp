@@ -139,11 +139,11 @@ begin
     foundOptPos := 0;
     Inc(OptInd);
 
-    ArrayForEachIndex(ARGA, @optionFinder);
+    specialize ArrayForEachIndex<TOption>(ARGA, @optionFinder);
 
     if not exact then begin
         ShowHelp({ to_stdout } false);
-        FatalAndTerminate(1, OPT_UNKNOWN, [ IfThenElse(
+        FatalAndTerminate(1, OPT_UNKNOWN, [ specialize IfThenElse<string>(
             length(optName) > 1, '--' + optName, '-' + optName
         ) ]);
     end;
@@ -180,7 +180,7 @@ begin
                 OptArg := optValue;
         end
         else if optValue <> '' then
-            needAValue(IfThenElse(
+            needAValue(specialize IfThenElse<string>(
                 length(optName) > 1, '--' + optName, '-' + optName
             ), false);
     end;
@@ -241,7 +241,7 @@ begin
     i := -1;
     j := 0;
 
-    ArrayForEachIndex(NonOpts, @resultPopulator);
+    specialize ArrayForEachIndex<string>(NonOpts, @resultPopulator);
 
     return(resp);
 end;

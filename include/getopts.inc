@@ -21,8 +21,6 @@ unit small.getopts;
 {$modeswitch result}
 {$modeswitch advancedrecords}
 {$modeswitch defaultparameters}
-{$modeswitch anonymousfunctions}
-{$modeswitch implicitfunctionspecialization}
 
 {$ifdef NO_PROG}
 {$warning NO_PROG is defined, which is used to generate resource strings only!}
