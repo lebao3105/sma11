@@ -70,6 +70,10 @@ fn BigNumberToSeparatedStr(const val: QWord): string;
   something is marked as TODO }
 retn TODO;
 
+{ Raises an exception telling the user that
+  something is not implemented. }
+retn NotImplemented;
+
 { Returns the errno. }
 fn GetLastErrno: longint;
 

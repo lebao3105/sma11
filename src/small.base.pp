@@ -3,7 +3,8 @@
 resourcestring
 	NOT_OK_RESULT    = 'Result is NOT OK!';
 	NOT_ERROR_RESULT = 'Result IS fine!';
-    NOT_IMPLEMENTED  = 'This feature is not implemented. Contact the developer.';
+    NOT_IMPLEMENTED  = 'This feature is not implemented and may not be.';
+    MARKED_AS_TODO   = 'This feature may be implememted in the future. Please wait and/or check for new updates.';
 
 implementation
 
@@ -120,6 +121,11 @@ begin
 end;
 
 retn TODO;
+begin
+    raise Exception.Create(MARKED_AS_TODO);
+end;
+
+retn NotImplemented;
 begin
     raise Exception.Create(NOT_IMPLEMENTED);
 end;
