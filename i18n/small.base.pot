@@ -1,0 +1,16 @@
+#: small.base.marked_as_todo
+msgid   "This feature may be implememted in the future. Please wait and/or "
+        "check for new updates."
+msgstr  ""
+
+#: small.base.not_error_result
+msgid   "Result IS fine!"
+msgstr  ""
+
+#: small.base.not_implemented
+msgid   "This feature is not implemented and may not be."
+msgstr  ""
+
+#: small.base.not_ok_result
+msgid   "Result is NOT OK!"
+msgstr  ""

@@ -1,0 +1,120 @@
+#: small.fs.err_access_denied
+msgid   "access denied"
+msgstr  ""
+
+#: small.fs.err_cannot_remove_dir
+msgid   "cannot remove current directory"
+msgstr  ""
+
+#: small.fs.err_cannot_rename_volumes
+msgid   "cannot rename across volumes"
+msgstr  ""
+
+#: small.fs.err_crc_check_failed
+msgid   "cRC check failed"
+msgstr  ""
+
+#: small.fs.err_device_read
+msgid   "error when reading from device"
+msgstr  ""
+
+#: small.fs.err_device_write
+msgid   "error when writing to device"
+msgstr  ""
+
+#: small.fs.err_disk_read
+msgid   "error when reading from disk"
+msgstr  ""
+
+#: small.fs.err_disk_write
+msgid   "error when writing to disk"
+msgstr  ""
+
+#: small.fs.err_drive_not_ready
+msgid   "drive not ready"
+msgstr  ""
+
+#: small.fs.err_file_not_assigned
+msgid   "file not assigned"
+msgstr  ""
+
+#: small.fs.err_file_not_found
+msgid   "file not found"
+msgstr  ""
+
+#: small.fs.err_file_not_open
+msgid   "file not open"
+msgstr  ""
+
+#: small.fs.err_file_not_open_input
+msgid   "file not opened for input"
+msgstr  ""
+
+#: small.fs.err_file_not_open_output
+msgid   "file not opened for output"
+msgstr  ""
+
+#: small.fs.err_hardware_failure
+msgid   "hardware failure"
+msgstr  ""
+
+#: small.fs.err_invalid_disk_number
+msgid   "invalid disk number"
+msgstr  ""
+
+#: small.fs.err_invalid_drive
+msgid   "invalid drive specified"
+msgstr  ""
+
+#: small.fs.err_invalid_file_access
+msgid   "invalid file-access mode"
+msgstr  ""
+
+#: small.fs.err_invalid_file_handle
+msgid   "invalid file handle"
+msgstr  ""
+
+#: small.fs.err_invalid_media_type
+msgid   "invalid media type"
+msgstr  ""
+
+#: small.fs.err_invalid_number
+msgid   "invalid number"
+msgstr  ""
+
+#: small.fs.err_path_not_found
+msgid   "path not found"
+msgstr  ""
+
+#: small.fs.err_printer_out_of_paper
+msgid   "printer out of paper"
+msgstr  ""
+
+#: small.fs.err_sector_not_found
+msgid   "sector not found"
+msgstr  ""
+
+#: small.fs.err_seek_error
+msgid   "seek error on disk"
+msgstr  ""
+
+#: small.fs.err_too_many_open_files
+msgid   "too many open files"
+msgstr  ""
+
+#: small.fs.err_unknown_command
+msgid   "unknown command"
+msgstr  ""
+
+#: small.fs.err_unknown_device
+msgid   "unknown device"
+msgstr  ""
+
+#: small.fs.err_unknown_io_result
+#, object-pascal-format
+msgid   "unknown I/O error (Code %d)"
+msgstr  ""
+
+#: small.fs.err_write_protected
+msgid   "disk is write protected"
+msgstr  ""

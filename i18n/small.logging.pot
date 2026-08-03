@@ -1,0 +1,23 @@
+#: small.logging.sconfirm
+msgid   "confirm:"
+msgstr  ""
+
+#: small.logging.sdebug
+msgid   "debug:"
+msgstr  ""
+
+#: small.logging.serror
+msgid   "error:"
+msgstr  ""
+
+#: small.logging.sfatal
+msgid   "fatal:"
+msgstr  ""
+
+#: small.logging.sinfo
+msgid   "info:"
+msgstr  ""
+
+#: small.logging.swarning
+msgid   "warning:"
+msgstr  ""

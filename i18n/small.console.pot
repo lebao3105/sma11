@@ -1,0 +1,9 @@
+#: small.console.eget_output_mode
+#, object-pascal-format
+msgid   "error: unable to get output flags: %s"
+msgstr  ""
+
+#: small.console.eset_output_mode
+#, object-pascal-format
+msgid   "error: unable to change output flags: %s"
+msgstr  ""

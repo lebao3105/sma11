@@ -1,0 +1,64 @@
+#: small.getopts.argpairs_usage
+msgid   "Use pairs of arguments - check sma11-argument-pairs(7)"
+msgstr  ""
+
+#: small.getopts.build_date
+#, object-pascal-format
+msgid   "Built on %s"
+msgstr  ""
+
+#: small.getopts.help_usage
+msgid   "Show this help and exit"
+msgstr  ""
+
+#: small.getopts.no_prog_on
+msgid   "This program was compiled with NO_PROG defined. Contact the "
+        "developer."
+msgstr  ""
+
+#: small.getopts.opt_need_val
+#, object-pascal-format
+msgid   "%s requires a value"
+msgstr  ""
+
+#: small.getopts.opt_no_val_needed
+#, object-pascal-format
+msgid   "%s does not require a value"
+msgstr  ""
+
+#: small.getopts.opt_pair_no_support
+msgid   "GetArgPairs() is called but the program does not support using it. "
+        "Contact the developer."
+msgstr  ""
+
+#: small.getopts.opt_pair_not_enough
+#, object-pascal-format
+msgid   "not enough item for a pair: %d required, got %d"
+msgstr  ""
+
+#: small.getopts.opt_unknown
+#, object-pascal-format
+msgid   "unrecognized option: %s"
+msgstr  ""
+
+#: small.getopts.target_str
+#, object-pascal-format
+msgid   "Built for %s OS on %s CPU using FPC %s"
+msgstr  ""
+
+#: small.getopts.undocumented
+msgid   "[REDACTED]"
+msgstr  ""
+
+#: small.getopts.verbose_usage
+msgid   "Add verbosity"
+msgstr  ""
+
+#: small.getopts.version_str
+#, object-pascal-format
+msgid   "Project version %s"
+msgstr  ""
+
+#: small.getopts.version_usage
+msgid   "Show the version of this program and exit"
+msgstr  ""

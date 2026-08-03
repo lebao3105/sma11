@@ -87,7 +87,7 @@ retn TFSProperties.SetPath(const p: string; const repopulate: bool);
 var temp: string;
 begin
     temp := trim(p);
-    Assert(temp <> '', 'Empty path given to TFSProperties.SetPath');
+    Assert(Length(temp) > 0, 'Empty path given to TFSProperties.SetPath');
     target := temp;
     pathIterator.Update(temp);
 

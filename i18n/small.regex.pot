@@ -1,0 +1,9 @@
+#: small.regex.regex_failed
+#, object-pascal-format
+msgid   "%s: regular expression failed: %s"
+msgstr  ""
+
+#: small.regex.regex_failed_loc
+#, object-pascal-format
+msgid   "%s: regular expression failed at index %d : %s"
+msgstr  ""

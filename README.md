@@ -39,6 +39,8 @@ ArrayAppend(arr, 'pascal!');
 ArrayForEachIndex(arr, onEachItemIdx);
 ```
 
+Example [program](examples/array).
+
 ### Rust's TResult and TOptional
 (unit: small.base)
 ```pascal
@@ -77,6 +79,8 @@ begin
 end;
 ```
 
+Example [program](examples/base).
+
 ### Command-line parser
 (unit: small.getopts)
 It's a bit complicated, but this is how it works:
@@ -85,15 +89,19 @@ It's a bit complicated, but this is how it works:
 2. The parser will `{$include}` that in compile-time
 3. The parser parses the argument vector and does what it needs to do.
 
-Detailed technical documents can be found [here](src/small.getopts.README.md).
+Detailed technical documents can be found [here](src/getopts/README.md).
 
-[Commands-Collection](https://gitlab.com/lebao3105/Commands-collection) has a simple example.
+Example [program](examples/getopts).
 
 ### Wrapper of FCL's Regexpr
 (unit: small.regex)
 
+Example [program](examples/regex).
+
 ### Windows registry helpers
 (unit: small.registry)
+
+Example [program](examples/registry).
 
 ### Console helpers
 (unit: small.console)
@@ -111,6 +119,8 @@ Currently, this can:
 * Clear the console
 * Change cursor visibility
 
+Example [program](examples/console).
+
 ### Logging
 (unit: small.logging)
 
@@ -119,6 +129,36 @@ Currently, this can:
 * debug() is not available in Release builds
 * Only prints stuff to stdout/stderr, so redirecting them manually maybe required for your needs
 * Can not move the cursor to the next line
+
+No example program:)
+
+### i18n helper
+(unit: small.i18n)
+
+Allows automatic load of localized strings in:
+* Runtime I18N_LOC environment variable;
+* If that's empty, use the **compile-time** LOC_PATH environment variable (NOT a {$define}!)
+
+Both paths must contain the used file name, as they will NOT be filled in later. Besides, a `%s` is required
+to put the language code. Example:
+
+/usr/share/locale/sma11/%s/LC_MESSAGES/
+
+will be changed to, with the system language being Vietnamese:
+
+/usr/share/locale/sma11/vi_VN/LC_MESSAGES/
+
+or
+
+/usr/share/locale/sma11/vi/LC_MESSAGES/
+
+To use this:
+* Create the initial i18n.inc file with `resourcestring`s inside
+* Make that file visible to the compiler's search path (-Fi flag)
+* Add small.i18n to `uses`
+* Give small.i18n paths to compiled i18n files
+* Build
+* Profit
 
 ### Iterable file system path object
 (unit: small.fs)
@@ -161,6 +201,8 @@ begin
 end.
 ```
 
+Code taken and modified from this [program](examples/fs).
+
 ### Keyboard-related functions
 (unit: small.keyboard)
 
@@ -168,20 +210,23 @@ end.
 * Creates a question
 * Waits for a specific key press (shortcuts are not supported)
 
+No example:)
+
 ## Compatibility
 
 ### Compiler
-* FPC: Fully compatible with 3.2.2 and Trunk
+* FPC: Fully compatible with 3.2.2 and Trunk\*
 * Delphi: Unknown, and may even not compile
-* Blaise: Not supported\*
-* Unleashed FPC: Unknown, but should work\*\*
+* Blaise: Not supported\*2
+* Unleashed FPC: Unknown, but should work\*3
 
-\* Blaise does not implement all features and compiler flags of FPC that this project uses.
-\*\* This is a fork of FPC trunk. Most of its changes are put under a separate mode, which should not affect the build process.
+\* -however small.getopts does NOT: it only supports FPC Trunk due to the use of anonymous functions. A bit lazy to fix it so...:)
+\*2 Blaise does not implement all features and compiler flags of FPC that this project uses.
+\*3 This is a fork of FPC trunk. Most of its changes are put under a separate mode, which should not affect the build process.
 
 ### OS
 * Windows: officially supports Windows 10+, may compile on older Windows
-* ReactOS??
+* ReactOS?? (Lazarus 4 works on it)
 * POSIX-compilant UNIXes (Linux, BSD, macOS)
 
 Other platforms that FPC support are not supported due to the lack of testers and workarounds (if any).
@@ -194,16 +239,24 @@ You can also use FPPkg / FPMake.
 
 ## Compiling
 
-This is not available yet - but you can compile individual unit using FPC:
+You can compile individual unit using FPC:
 
 ```bash
 $ if ! [[ -d out ]]; then mkdir out; fi
 $ fpc src/<name.pp> -Fusrc -Fiinclude -FUout @cc.cfg
 ```
 
+Or use FPMake
+
+Or use XMake:
+
+```bash
+xmake b [unit name]
+```
+
 ## Pascal alternatives for C++ stuff
 
-1. `<iostream>`'s std::cout and std::cerr -> FCL's iostream [unit](https://gitlab.com/freepascal.org/fpc/source/-/blob/main/packages/fcl-base/src/iostream.pp). It is, however, recommended to use write(ln) and read(ln) instead.
+1. `<iostream>`'s std::cout and std::cerr -> FCL's iostream [unit](https://gitlab.com/freepascal.org/fpc/source/-/blob/main/packages/fcl-base/src/iostream.pp). It is, however, recommended to use write[ln] and read[ln] instead.
 2. std::string, std::wstring -> Pascal string with helper functions from sysutils and strutils units.
 3. std::begin(), std::end() -> does not exist in Pascal. You can just for-do on arrays:
 ```pascal

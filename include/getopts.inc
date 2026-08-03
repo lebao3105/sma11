@@ -1,7 +1,6 @@
 unit small.getopts;
 {<
-    This file is part of the Free Pascal run time library and the
-    Commands-Collection (CC) project.
+    This file is part of the Free Pascal run time library and the sma11 library.
 
     Copyright (c) 1999-2000 by Michael Van Canneyt,
     member of the Free Pascal development team.
@@ -54,7 +53,7 @@ type
           * Default option value - if any and the option needs a value;
           * The option's help message.
         }
-        fn WriteFullHelpMessage: string;
+        retn WriteFullHelpMessage;
 
         { Returns whether this instance of TOption is empty. }
         fn IsEmpty: bool;
@@ -71,7 +70,7 @@ var
 
     { Index of the current command line argument.
       This does not count the executable itself. }
-    OptInd : uint32 = 1;
+    OptInd : uint16 = 1;
 
     { Callback function that handle what GetOpt. }
     OptCharHandler : TOptArgCallback;

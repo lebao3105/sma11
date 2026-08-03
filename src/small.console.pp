@@ -17,7 +17,7 @@ resourcestring
     EGET_OUTPUT_MODE = 'error: unable to get output flags: %s';
 
 {$ifdef WINDOWS}
-fn isATTY(fd: cint): cint; external 'msvcrt' name '_isatty';
+    {$I win/console.pp}
 {$endif}
 
 fn isATerminal(Handle: THandle): bool;
@@ -30,35 +30,22 @@ begin
     return(isATTY(GetFileHandle(OutputFile^)) = 1);
 end;
 
+{$ifdef USE_VT_SEQ}
 retn screenClear;
 begin
     if not isATerminal then
         return;
 
-    {$ifdef USE_VT_SEQ}
     write(OutputFile^, #27'[2J'#27'[H');
-    {$else}
-    TODO;
-    {$endif}
 end;
 
 retn cursorVisibility(const visible: bool);
-{$if not defined(USE_VT_SEQ)}
-var cursorInfo: TConsoleCursorInfo; hdlr: THandle;
 begin
     if not isATerminal then
         return;
 
-    hdlr := GetFileHandle(OutputFile^);
-    GetConsoleCursorInfo(hdlr, CursorInfo);
-    CursorInfo.bVisible := visible;
-    SetConsoleCursorInfo(hdlr, CursorInfo);
-end;
-{$else}
-begin
     if visible then write(#27'[?2c') else write(#27'[?1c');
 end;
-{$endif}
 
 retn textBackground(const color: Colors);
 begin
@@ -66,37 +53,21 @@ begin
         write(#27'[' + IntToStr(int(color) + 40) + 'm');
 end;
 
-retn textColor(const color: Colors);
+retn textColor(const color: Colors; const bold: bool);
 begin
     if isATerminal then
-        write(#27'[0;' + IntToStr(int(color) + 30) + 'm');
+        write(Format(#27'[%u;%um', [int(bold), int(color) + 30]));
 end;
 
-{$if defined(WINDOWS) and defined(USE_VT_SEQ)}
-
-retn InitConsole(handle: cint);
-var dwMode: DWORD;
+retn resetForeground;
 begin
-    if not isATerminal(handle) then
-        return;
-
-    if not GetConsoleMode(handle, @dwMode) then
-    begin
-        writeln(Format(EGET_OUTPUT_MODE, [
-            SysErrorMessage(GetLastError)
-        ]));
-        return;
-    end;
-
-    if not SetConsoleMode(handle, dwMode or ENABLE_VIRTUAL_TERMINAL_PROCESSING) then
-    begin
-        writeln(Format(ESET_OUTPUT_MODE, [
-            SysErrorMessage(GetLastError)
-        ]));
-        return;
-    end;
+    write(#27'[39m');
 end;
 
+retn resetBackground;
+begin
+    write(#27'[49m');
+end;
 {$endif}
 
 initialization
@@ -110,7 +81,9 @@ InitConsole(StdErrorHandle);
   Like this
            simple
                  example }
+{$ifdef USE_VT_SEQ}
 SetTextLineEnding(stderr, #13#10);
 SetTextLineEnding(stdout, #13#10);
+{$endif}
 
 end.

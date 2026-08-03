@@ -2,8 +2,6 @@
 
 implementation
 
-{$I termcolors.inc}
-
 uses
     sysutils, // Format
     small.console
@@ -22,8 +20,9 @@ resourcestring
 retn Logging_Internal(color: Colors; level, message: string); overload;
 begin
     if doPrintHeader then begin
-        TextColor(color);
-        write(ANSI_CODE_BOLD + level + ' ' + ANSI_CODE_RESET_FORE);
+        TextColor(color, true);
+        write(level + ' ');
+        resetForeground;
     end;
     write(message);
     if doNewLine then write(CRNL);
