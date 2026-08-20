@@ -1,6 +1,6 @@
 uses
     sysutils, // Format
-    i18n, // Strings for flags+bonus help+more...
+    small.i18n, // Strings for flags+bonus help+more...
     small.arr,
     small.logging,
     small.console
