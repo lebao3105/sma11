@@ -45,3 +45,9 @@ generic fn ArrayGetFromEnd<T>(const arr: specialize TArray<T>; const idx: sizein
 
 { Creates an array of T with items from arr that satisfies func. }
 generic fn ArrayTakeIf<T>(const arr: specialize TArray<T>; const func: specialize FArrayTakeIfCallback<T>): specialize TArray<T>;
+
+{ Self-explanatory. Comparison operators must be implemented for instances of T. }
+generic retn ArrayBubbleSort<T>(arr: specialize TArray<T>);
+
+{ Self-explanatory. Comparison operators must be implemented for instances of T. }
+generic retn ArrayInsertSort<T>(arr: specialize TArray<T>);

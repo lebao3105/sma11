@@ -49,4 +49,37 @@ begin
             specialize ArrayAppend<T>(Result, item);
 end;
 
+generic retn ArrayBubbleSort<T>(arr: specialize TArray<T>);
+var temp: T;
+    i, j: sizeint;
+begin
+    for i := 0 to high(arr) do
+        for j := 0 to high(arr) - 1 do
+            if arr[j] > arr[j + 1] then
+            begin
+                temp := arr[j];
+                arr[j] := arr[j + 1];
+                arr[j + 1] := temp;
+            end;
+    
+    return(arr);
+end;
+
+generic retn ArrayInsertSort<T>(arr: specialize TArray<T>);
+var i, j: sizeint;
+    temp: T;
+begin
+    for i := 1 to high(arr) do
+    begin
+        j := i - 1;
+        temp := arr[i];
+        while ((j >= 0) and (temp < arr[j])) do
+        begin
+            arr[j + 1] := a[j];
+            j--;
+        end;
+        arr[j + 1] := temp;
+    end;
+end;
+
 end.

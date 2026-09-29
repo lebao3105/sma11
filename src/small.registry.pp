@@ -1,6 +1,6 @@
 { ALLOW windows msys mingw }
 {$ifndef WINDOWS}
-    {$fatal This unit does not support Windows}
+    {$fatal This unit does not support non-Windows}
 {$endif}
 {$I registry.inc}
 
