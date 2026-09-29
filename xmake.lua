@@ -1,7 +1,7 @@
-local buildaux = os.projectdir() .. "build-aux/"
+local buildaux = os.projectdir() .. "/build-aux/"
 
 add_moduledirs(buildaux .. "utils")
-add_repositories("3rd " .. buildaux .. "3rdparty")
+add_repositories("3rd 3rdparty", { rootdir = buildaux })
 add_imports("miscs", "targets")
 add_requires("gettext", { optional = true })
 includes(buildaux .. "options.lua", "options.lua")
@@ -12,10 +12,6 @@ for _, p in ipairs(os.files("src/*")) do
     end
 
     local name = path.basename(p)
-
-    if name:endswith("i18n") then
-        goto continue
-    end
 
     target(name)
         add_files(p)
