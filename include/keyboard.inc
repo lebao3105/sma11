@@ -19,6 +19,10 @@ var
     { For Confirmation() and Question(), hide the user input. }
     hideInput: bool = false;
 
+    { For Confirmation() and Question(), tell the user that their
+      input must (not) be case-sensitive. }
+    caseSensitive: bool = false;
+
 { Wait until what, which defaults to NL, is pressed. }
 retn WaitForKeyPress(const what: char = #13);
 
@@ -41,7 +45,7 @@ fn Confirmation(const message: string): ConfirmationResult; overload;
 { Overload. }
 fn Confirmation(const format: string; args: array of const): ConfirmationResult; overload;
 
-{ Asks a question. The user input won't be lowercase'd. }
+{ Asks a question. }
 fn Question(const what: string; answers: array of string): string; overload;
 
 { Overload. }

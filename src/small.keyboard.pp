@@ -2,7 +2,11 @@
 
 implementation
 
-uses keyboard, sysutils;
+uses keyboard, sysutils, small.base;
+
+resourcestring
+    CASESENS = '(Case sensitive) ';
+    ICASESENS = '(Not case-sensitive) ';
 
 retn WaitForKeyPress(const what: char);
 begin
@@ -20,8 +24,7 @@ begin
         kbdDown: Result := 's';
         kbdLeft: Result := 'a';
         kbdRight: Result := 'd';
-    else
-        if GetKeyEventShiftState(K) <> 0 then
+    otherwise if GetKeyEventShiftState(K) <> 0 then
             Result := ShiftStateToString(K, true) + '-' + Result;
     end;
 end;
@@ -34,12 +37,12 @@ end;
 fn Confirmation(const message: string): ConfirmationResult; overload;
 var ans: string;
 begin
-    ans := Question(message, [ 'y', 'Y', 'n', 'N', 'a', 'A' ]);
+    ans := Question(message, [ 'y', 'n', 'a' ]);
     case ans of
         'y', 'Y': return(YES);
         'n', 'N': return(NO);
         'a', 'A': return(ALWAYS);
-    else return(NO);
+    otherwise return(NO);
     end;
 end;
 
@@ -50,15 +53,21 @@ begin
 end;
 
 fn Question(const what: string; answers: array of string): string; overload;
-var found: bool; ans: string;
+var found: bool; ans: string; lowered: integer;
 begin
     Result := '';
-    write(what + ' [' + ''.Join('/', answers) + '] ');
+    write(what + ' [' + ''.Join('/', answers) + '] ' +
+          specialize IfThenElse<string>(
+              caseSensitive, CASESENS, ICASESENS
+          ));
     readln(Result);
 
     if reAsk then begin
+        lowered := Ord(LowerCase(Result));
         for ans in answers do
-            if ans = Result then begin
+            if (ans = Result) or
+               (caseSensitive and (lowered = Ord(LowerCase(ans))))
+            then begin
                 found := true;
                 break;
             end;
