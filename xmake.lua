@@ -19,7 +19,7 @@ for _, p in ipairs(os.files("src/*")) do
 
         on_config(function (target)
             targets.on_target_config(target)
-            target:add("pcflags", "@cc.cfg")
+            target:add("pcflags", "@build-aux/cc.cfg")
             target:add("defines", "NO_PROG")
             if is_plat("windows") then
                 target:add("pcflags", "-WC") -- Same as {$apptype console}?
