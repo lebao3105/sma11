@@ -10,18 +10,18 @@ uses
     regexpr
     ;
 
-fn RegexGetModifierStr: string;
+function RegexGetModifierStr: string;
 // See modifiers in https://regex.sorokin.engineer/regular_expressions/#modifiers
-retn RegexSetModifiers(const modifiers: string);
-fn RegexGetMatches(const input: string): specialize TArray<string>;
-fn RegexHasMatches(const input: string): bool;
-fn RegexGetLastError: string;
-fn RegexGetLastErrorID: int;
-fn RegexGetLastCompileErrorPos: int;
-fn RegexGetMatch(const idx: int = 0): string;
-fn RegexGetExpr: string;
-fn RegexVerifyExpr: bool;
-retn RegexAppendExpr(const expr: string);
+procedure RegexSetModifiers(const modifiers: string);
+function RegexGetMatches(const input: string): specialize TArray<string>;
+function RegexHasMatches(const input: string): bool;
+function RegexGetLastError: string;
+function RegexGetLastErrorID: int;
+function RegexGetLastCompileErrorPos: int;
+function RegexGetMatch(const idx: int = 0): string;
+function RegexGetExpr: string;
+function RegexVerifyExpr: bool;
+procedure RegexAppendExpr(const expr: string);
 
 resourcestring
 	REGEX_FAILED	  = '%s: regular expression failed: %s';

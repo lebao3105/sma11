@@ -1,4 +1,4 @@
-fn GetFSETypeInternal(const dwAttrs: DWORD): EFSEntityKind; inline;
+function GetFSETypeInternal(const dwAttrs: DWORD): EFSEntityKind; inline;
 begin
     case dwAttrs of
         INVALID_FILE_ATTRIBUTES: // From GetFileAttributes
@@ -22,7 +22,7 @@ begin
     end;
 end;
 
-fn FileTimeToDateTime(const t: FILETIME): TDateTime;
+function FileTimeToDateTime(const t: FILETIME): TDateTime;
 {$push}{$warn 5057 off}
 var t1: TFILETIME; t2: TSYSTEMTIME;
 begin
@@ -32,7 +32,7 @@ begin
 end;
 {$pop}
 
-retn TFSProperties.PopulateFSInfo;
+procedure TFSProperties.PopulateFSInfo;
 {$push}
     {$warn 5057 off}
 var
@@ -65,17 +65,17 @@ begin
 end;
 {$pop}
 
-fn TFSProperties.Attributes: DWORD;
+function TFSProperties.Attributes: DWORD;
 begin
     return(dwAttrs);
 end;
 
-fn TFSProperties.IsHidden: bool;
+function TFSProperties.IsHidden: bool;
 begin
     return((dwAttrs and FILE_ATTRIBUTE_HIDDEN) <> 0);
 end;
 
-retn TFSProperties.SetPermission(const scope: EPermissionScope; const flag: byte);
+procedure TFSProperties.SetPermission(const scope: EPermissionScope; const flag: byte);
 begin
     TODO;
 end;
@@ -93,17 +93,17 @@ begin
         windows.FindClose(hFind);
 end;
 
-fn TDirEnumerator.GetCurrent: string;
+function TDirEnumerator.GetCurrent: string;
 begin
     return(dFind.cFileName);
 end;
 
-fn TDirEnumerator.MoveNext: bool;
+function TDirEnumerator.MoveNext: bool;
 begin
     return(windows.FindNextFile(hFind, @dFind));
 end;
 
-retn TDirEnumerator.Reset;
+procedure TDirEnumerator.Reset;
 begin
     if hFind <> INVALID_HANDLE_VALUE then
         windows.FindClose(hFind);
@@ -111,7 +111,7 @@ begin
     Assert(hFind <> INVALID_HANDLE_VALUE, Format('FindFirstFile() failed: %u', [ GetLastError() ]));
 end;
 
-fn GetFSEntityType(const p: string): EFSEntityKind;
+function GetFSEntityType(const p: string): EFSEntityKind;
 begin
     Assert(not p.IsEmpty);
     return(GetFSETypeInternal(GetFileAttributes(pchar(p))));

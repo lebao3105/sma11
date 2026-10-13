@@ -13,7 +13,7 @@ uses
 var
     greeting_msg : string = HELLO_WORLD;
 
-retn OptionHandler(const found: char);
+procedure OptionHandler(const found: char);
 begin
     // OptArg is the value of the nearest flag.
     case found of

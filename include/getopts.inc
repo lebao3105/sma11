@@ -51,14 +51,14 @@ type
           * Default option value - if any and the option needs a value;
           * The option's help message.
         }
-        retn WriteFullHelpMessage;
+        procedure WriteFullHelpMessage;
 
         { Returns whether this instance of TOption is empty. }
-        fn IsEmpty: bool;
+        function IsEmpty: bool;
     end;
 
     { Type of a procedure that handles caught command-line options. }
-    TOptArgCallback = retn(const found: char);
+    TOptArgCallback = procedure(const found: char);
 
     TArrayOfStringDynArray = array of array of string;
 
@@ -91,10 +91,10 @@ var
 { Gets the next short option. #0 will be returned if there is no option found, or
   has been privately handled by the parser itself. EndOfOptions will be returned if
   the parser has reached the end of the argv. }
-retn GetOpt;
+procedure GetOpt;
 
 { Prints help messages. }
-retn ShowHelp(to_stdout: bool = true);
+procedure ShowHelp(to_stdout: bool = true);
 
 { Returns pairs of arguments. }
-fn GetArgPairs: TArrayOfStringDynArray;
+function GetArgPairs: TArrayOfStringDynArray;

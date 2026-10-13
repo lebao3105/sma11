@@ -5,17 +5,17 @@ implementation
 var
 	Regexer: TRegExpr;
 
-fn RegexGetModifierStr: string;
+function RegexGetModifierStr: string;
 begin
 	Result := Regexer.ModifierStr;
 end;
 
-retn RegexSetModifiers(const modifiers: string);
+procedure RegexSetModifiers(const modifiers: string);
 begin
 	Regexer.ModifierStr := modifiers;
 end;
 
-fn RegexGetMatches(const input: string): specialize TArray<string>;
+function RegexGetMatches(const input: string): specialize TArray<string>;
 var i : int;
 {$push}{$warn 5093 off} // Result seems to be not initialized
 begin
@@ -29,44 +29,44 @@ begin
 end;
 {$pop}
 
-fn RegexHasMatches(const input: string): bool;
+function RegexHasMatches(const input: string): bool;
 begin
 	Result := (Regexer.Expression <> '') and Regexer.Exec(input);
 end;
 
-fn RegexGetLastError: string;
+function RegexGetLastError: string;
 begin
 	return(Regexer.ErrorMsg(Regexer.LastError));
 end;
 
-fn RegexGetLastErrorID: int;
+function RegexGetLastErrorID: int;
 begin
 	return(Regexer.LastError);
 end;
 
-fn RegexGetLastCompileErrorPos: int;
+function RegexGetLastCompileErrorPos: int;
 begin
 	return(Regexer.CompilerErrorPos);
 end;
 
-fn RegexGetMatch(const idx: int = 0): string;
+function RegexGetMatch(const idx: int = 0): string;
 begin
 	Result := Regexer.Match[idx];
 end;
 
-retn RegexAppendExpr(const expr: string);
+procedure RegexAppendExpr(const expr: string);
 begin
 	if Regexer.Expression <> '' then
 		Regexer.Expression := Regexer.Expression + '|';
 	Regexer.Expression := Regexer.Expression + expr;
 end;
 
-fn RegexGetExpr: string;
+function RegexGetExpr: string;
 begin
 	Result := Regexer.Expression;
 end;
 
-fn RegexVerifyExpr: bool;
+function RegexVerifyExpr: bool;
 begin
 	try
 		Regexer.Compile;

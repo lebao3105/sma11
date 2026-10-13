@@ -16,7 +16,7 @@ const
 var foundOptPos: uint8; // index in ARGA where the option was found
     lastArgNeedsAValue: bool = false;
 
-retn needAValue(optName: string; need: bool = true);
+procedure needAValue(optName: string; need: bool = true);
 begin
     OutputFile := @stderr;
     ARGA[foundOptPos].WriteFullHelpMessage;
@@ -26,7 +26,7 @@ begin
         FatalAndTerminate(1, OPT_NO_VAL_NEEDED, [ optName ]);
 end;
 
-fn Internal_getopt: char;
+function Internal_getopt: char;
 var
     exact: bool;
     optName, optValue, currentArg: ansistring;
@@ -35,7 +35,7 @@ var
     argLen         // length of currentArg
         : uint32;
 
-    fn optionFinder(const indx: sizeint; opt: TOption): bool;
+    function optionFinder(const indx: sizeint; opt: TOption): bool;
     begin
         if (optName = opt.Long) or (optName = opt.Short) then
         begin
@@ -48,7 +48,7 @@ var
     end;
 
     {$ifdef ALLOW_DOUBLE_SPECIFIER}
-    retn onDoubleSpecifier;
+    procedure onDoubleSpecifier;
     var i: int;
     begin
         SetLength(NonOpts, argc - optind);
@@ -186,7 +186,7 @@ begin
     end;
 end;
 
-retn GetOpt;
+procedure GetOpt;
 var c: ansichar;
 begin
     if ParamCount = 0 then return;
@@ -214,13 +214,13 @@ begin
     {$endif}
 end;
 
-fn GetArgPairs: TArrayOfStringDynArray;
+function GetArgPairs: TArrayOfStringDynArray;
 {$ifdef ALLOW_PAIRS}
 var
     i, j: smallint;
     resp: TArrayOfStringDynArray; // FPC won't let us use Result directly
 
-    retn resultPopulator(const indx: sizeint; opt: string);
+    procedure resultPopulator(const indx: sizeint; opt: string);
     begin
         if indx mod PAIR_NUM = 0 then
         begin

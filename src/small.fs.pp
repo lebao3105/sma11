@@ -30,7 +30,7 @@ begin
     return(component in s.splits);
 end;
 
-retn TPathEnumerator.Update(const path: string);
+procedure TPathEnumerator.Update(const path: string);
 begin
     splits := SplitString(path, '/\');
     if splits[0] = '' then
@@ -38,28 +38,28 @@ begin
     idx := -1;
 end;
 
-fn TPathEnumerator.GetComponent(const i: sizeint): string;
+function TPathEnumerator.GetComponent(const i: sizeint): string;
 begin
     return(splits[i]);
 end;
 
-fn TPathEnumerator.GetCurrent: string;
+function TPathEnumerator.GetCurrent: string;
 begin
     return(splits[idx]);
 end;
 
-fn TPathEnumerator.MoveNext: bool;
+function TPathEnumerator.MoveNext: bool;
 begin
     Result := (idx + 1) <= High(splits);
     if Result then idx += 1;
 end;
 
-fn TPathEnumerator.GetSz: sizeint;
+function TPathEnumerator.GetSz: sizeint;
 begin
     return(length(splits));
 end;
 
-retn TPathEnumerator.Reset;
+procedure TPathEnumerator.Reset;
 begin
     idx := -1;
 end;
@@ -78,12 +78,12 @@ begin
     inherited Destroy;
 end;
 
-fn TFSProperties.GetPath: string;
+function TFSProperties.GetPath: string;
 begin
     Result := target;
 end;
 
-retn TFSProperties.SetPath(const p: string; const repopulate: bool);
+procedure TFSProperties.SetPath(const p: string; const repopulate: bool);
 var temp: string;
 begin
     temp := trim(p);
@@ -98,18 +98,18 @@ begin
     end;
 end;
 
-fn TFSProperties.GetName: string;
+function TFSProperties.GetName: string;
 begin
     return(pathIterator[pathIterator.NumberOfComponents - 1]);
 end;
 
-fn TFSProperties.GetRoot: string;
+function TFSProperties.GetRoot: string;
 begin
     if IsAbsolute then return(pathIterator[0])
     else return('');
 end;
 
-fn TFSProperties.GetFileExt: string;
+function TFSProperties.GetFileExt: string;
 var splits: specialize TArray<string>;
 begin
     if not ContainsText('.', GetName) then return('');
@@ -117,76 +117,76 @@ begin
     return(specialize ArrayGetFromEnd<string>(splits, 0));
 end;
 
-fn TFSProperties.IsAbsolute(const strict: bool): bool;
+function TFSProperties.IsAbsolute(const strict: bool): bool;
 begin
     // TODO: Fix this sickass algo
     if strict then return(ContainsText('./', Path) or ContainsText('.\', Path))
     else return(StartsText('./', Path) or StartsText('.\', Path) or StartsText('..', Path));
 end;
 
-fn TFSProperties.HasPermission(const scope: EPermissionScope; const flag: byte): bool;
+function TFSProperties.HasPermission(const scope: EPermissionScope; const flag: byte): bool;
 begin
     return((perms[uint8(scope)] and flag) <> 0);
 end;
 
-fn TFSProperties.Size: qword;
+function TFSProperties.Size: qword;
 begin
     return(sz);
 end;
 
-fn TFSProperties.LastAccessTime: TDateTime;
+function TFSProperties.LastAccessTime: TDateTime;
 begin
     return(lat);
 end;
 
-fn TFSProperties.LastModifyTime: TDateTime;
+function TFSProperties.LastModifyTime: TDateTime;
 begin
     return(lmt);
 end;
 
-fn TFSProperties.Kind: EFSEntityKind;
+function TFSProperties.Kind: EFSEntityKind;
 begin
     return(kd);
 end;
 
-fn TFSProperties.SymlinkPointsTo: string;
+function TFSProperties.SymlinkPointsTo: string;
 begin
     return(symlinktarget);
 end;
 
-fn TFSProperties.GroupID: cardinal;
+function TFSProperties.GroupID: cardinal;
 begin
     return(gid);
 end;
 
-fn TFSProperties.UserID: cardinal;
+function TFSProperties.UserID: cardinal;
 begin
     return(uid);
 end;
 
-fn TFSProperties.GetEnumerator: TPathEnumerator;
+function TFSProperties.GetEnumerator: TPathEnumerator;
 begin
     return(pathIterator);
 end;
 
-fn TFSProperties.GetDirEnumerator: IteratorWrapper;
+function TFSProperties.GetDirEnumerator: IteratorWrapper;
 begin
     return(dirIterator);
 end;
 
-retn TFSProperties.IteratorWrapper.Recreate(const target: string);
+procedure TFSProperties.IteratorWrapper.Recreate(const target: string);
 begin
     it := TDirEnumerator.Create(target);
 end;
 
-fn TFSProperties.IteratorWrapper.GetEnumerator: TDirEnumerator;
+function TFSProperties.IteratorWrapper.GetEnumerator: TDirEnumerator;
 begin
     return(it);
 end;
 
 { Global functions }
 
-fn IOResultToString: string;
+function IOResultToString: string;
 begin
     case IOResult of
         0:   Result := '';

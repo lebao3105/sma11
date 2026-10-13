@@ -24,7 +24,7 @@ var
     caseSensitive: bool = false;
 
 { Wait until what, which defaults to NL, is pressed. }
-retn WaitForKeyPress(const what: char = #13);
+procedure WaitForKeyPress(const what: char = #13);
 
 { Reads a key, or a shortcut, input. To only get key inputs,
   use ReadKeyFromKeyboard function.
@@ -33,20 +33,20 @@ retn WaitForKeyPress(const what: char = #13);
   are connected together by hyphens.
   Arrow keys are presented by their alphabet counterpart:
   w for Up, a for Left, d for Right, s for Down. }
-fn ReadFromKeyboard: string;
+function ReadFromKeyboard: string;
 
 { Reads a key input. To also get shortcuts and some aliases,
   use ReadFromKeyboard function. }
-fn ReadKeyFromKeyboard: char;
+function ReadKeyFromKeyboard: char;
 
 { Asks for confirmation (yes/no/always question). }
-fn Confirmation(const message: string): ConfirmationResult; overload;
+function Confirmation(const message: string): ConfirmationResult; overload;
 
 { Overload. }
-fn Confirmation(const format: string; args: array of const): ConfirmationResult; overload;
+function Confirmation(const format: string; args: array of const): ConfirmationResult; overload;
 
 { Asks a question. }
-fn Question(const what: string; answers: array of string): string; overload;
+function Question(const what: string; answers: array of string): string; overload;
 
 { Overload. }
-fn Question(const format: string; args: array of const; answers: array of string): string; overload;
+function Question(const format: string; args: array of const; answers: array of string): string; overload;

@@ -8,12 +8,12 @@ uses
 
 {$I help.pp}
 
-retn GetOpt;
+procedure GetOpt;
 begin
     FatalAndTerminate(1, NO_PROG_ON);
 end;
 
-fn GetArgPairs: TArrayOfStringDynArray;
+function GetArgPairs: TArrayOfStringDynArray;
 begin
     FatalAndTerminate(1, NO_PROG_ON);
 end;

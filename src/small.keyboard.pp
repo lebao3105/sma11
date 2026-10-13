@@ -8,12 +8,12 @@ resourcestring
     CASESENS = '(Case sensitive) ';
     ICASESENS = '(Not case-sensitive) ';
 
-retn WaitForKeyPress(const what: char);
+procedure WaitForKeyPress(const what: char);
 begin
     repeat until ReadKeyFromKeyboard = what;
 end;
 
-fn ReadFromKeyboard: string;
+function ReadFromKeyboard: string;
 var K: TKeyEvent;
 begin
     K := TranslateKeyEvent(GetKeyEvent);
@@ -29,12 +29,12 @@ begin
     end;
 end;
 
-fn ReadKeyFromKeyboard: char;
+function ReadKeyFromKeyboard: char;
 begin
     return(GetKeyEventChar(TranslateKeyEvent(GetKeyEvent)));
 end;
 
-fn Confirmation(const message: string): ConfirmationResult; overload;
+function Confirmation(const message: string): ConfirmationResult; overload;
 var ans: string;
 begin
     ans := Question(message, [ 'y', 'n', 'a' ]);
@@ -47,13 +47,13 @@ begin
 end;
 
 { Overload. }
-fn Confirmation(const format: string; args: array of const): ConfirmationResult; overload;
+function Confirmation(const format: string; args: array of const): ConfirmationResult; overload;
 begin
     return(Confirmation(sysutils.Format(format, args)));
 end;
 
-fn Question(const what: string; answers: array of string): string; overload;
-var found: bool; ans: string; lowered: integer;
+function Question(const what: string; answers: array of string): string; overload;
+var found: bool; ans: string; lowered: string;
 begin
     Result := '';
     write(what + ' [' + ''.Join('/', answers) + '] ' +
@@ -77,7 +77,7 @@ begin
     end;
 end;
 
-fn Question(const format: string; args: array of const; answers: array of string): string; overload;
+function Question(const format: string; args: array of const; answers: array of string): string; overload;
 begin
     return(Question(sysutils.Format(format, args), answers));
 end;

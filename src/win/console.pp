@@ -1,8 +1,6 @@
-fn isATTY(fd: cint): cint; external 'msvcrt' name '_isatty';
-
 {$ifdef USE_VT_SEQ}
 
-retn InitConsole(handle: cint);
+procedure InitConsole(handle: cint);
 var dwMode: DWORD;
 begin
     if not isATerminal(handle) then
@@ -27,7 +25,23 @@ end;
 
 {$else}
 
-fn ForeColorCraft(const color: Colors; const bold: bool): int;
+procedure InitDefaultColors;
+const
+    predefinedHKEYs: array [0..1] of HKEY = (
+        HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER
+    );
+var
+    rkey: HKEY; k: int;
+begin
+    for k := 0 to high(predefinedHKEYs) do
+        if RegOpenKey(predefinedHKEYs[k], 'Software\Microsoft\Command Processor', @rkey) = 0 then
+        begin
+            { unused return value } RegGetDWORD(rkey, 'DefaultColor', wDefaultColor);
+            RegCloseKey(rkey);
+        end;
+end;
+
+function ForeColorCraft(const color: Colors; const bold: bool): int;
 begin
     case color of
         Colors.CYAN:
@@ -52,7 +66,7 @@ begin
         Result := Result or FOREGROUND_INTENSITY;
 end;
 
-fn BackColorCraft(const color: Colors{; const bold: bool}): int;
+function BackColorCraft(const color: Colors{; const bold: bool}): int;
 begin
     case color of
         Colors.CYAN:
@@ -77,50 +91,98 @@ begin
     //     Result := Result or BACKGROUND_INTENSITY;
 end;
 
-retn textBackground(const color: Colors);
+{$push}{$warn 5057 off} // "un"initialized variables
+
+procedure setBckInternal(bit: int);
 var hdlr: THandle;
     info: TConsoleScreenBufferInfo;
 begin
-    hdlr := GetFileHandle(OutputFile^);
+    if not isATerminal then return;
+
+    hdlr := GetStdHandle(hOutput);
     GetConsoleScreenBufferInfo(hdlr, info);
-    SetConsoleTextAttribute(hdlr, info.wAttributes or BackColorCraft(color));
+    SetConsoleTextAttribute(hdlr, (info.wAttributes and $000F) or bit);
 end;
 
-retn textColor(const color: Colors; const bold: bool);
+procedure setFrgInternal(bit: int);
 var hdlr: THandle;
     info: TConsoleScreenBufferInfo;
 begin
-    hdlr := GetFileHandle(OutputFile^);
+    if not isATerminal then return;
+
+    hdlr := GetStdHandle(hOutput);
     GetConsoleScreenBufferInfo(hdlr, info);
-    SetConsoleTextAttribute(hdlr, info.wAttributes or ForeColorCraft(color, bold));
+    SetConsoleTextAttribute(hdlr, (info.wAttributes and $00F0) or bit);
 end;
 
-retn cursorVisibility(const visible: bool);
-var cursorInfo: TConsoleCursorInfo; hdlr: THandle;
+procedure textBackground(const color: Colors);
 begin
-    if not isATerminal then
-        return;
-
-    hdlr := GetFileHandle(OutputFile^);
-    GetConsoleCursorInfo(hdlr, CursorInfo);
-    CursorInfo.bVisible := visible;
-    SetConsoleCursorInfo(hdlr, CursorInfo);
+    setBckInternal(BackColorCraft(color));
 end;
 
-retn screenClear;
+procedure textColor(const color: Colors; const bold: bool);
+begin
+    setFrgInternal(ForeColorCraft(color, bold));
+end;
+
+procedure screenClear;
 begin
     if not isATerminal then
         return;
     TODO;
 end;
 
-retn resetForeground;
+procedure resetForeground;
 begin
-    NotImplemented;
+    setFrgInternal((wDefaultColor shr 4) and $f);
 end;
 
-retn resetBackground;
+procedure resetBackground;
 begin
-    NotImplemented;
+    setBckInternal(wDefaultColor and $f);
+end;
+
+procedure cursorVisibility(const visible: bool);
+var cursorInfo: TConsoleCursorInfo; hdlr: THandle;
+begin
+    if not isATerminal then return;
+
+    hdlr := GetStdHandle(hOutput);
+    GetConsoleCursorInfo(hdlr, CursorInfo);
+    CursorInfo.bVisible := visible;
+    SetConsoleCursorInfo(hdlr, CursorInfo);
+end;
+
+procedure cursorBlinking(const enable: bool);
+begin
+    TODO;
+end;
+
+procedure cursorMove(const op: CursorMoveOperation; const number: sizeint);
+var bufferInfo: TConsoleScreenBufferInfo; hdlr: THandle;
+begin
+    hdlr := GetStdHandle(hOutput);
+    GetConsoleScreenBufferInfo(hdlr, bufferInfo);
+    case op of
+        CursorMoveOperation.UP: bufferInfo.dwCursorPosition.y -= number;
+        CursorMoveOperation.DOWN: bufferInfo.dwCursorPosition.y += number;
+        CursorMoveOperation.LEFT: bufferInfo.dwCursorPosition.x -= number;
+        CursorMoveOperation.RIGHT: bufferInfo.dwCursorPosition.x += number;
+        // TODO: Need a demo
+        // CursorMoveOperation.NEXT_LINE: inc(bufferInfo.dwCursorPosition.y);
+        // CursorMoveOperation.PREV_LINE: dec(bufferInfo.dwCursorPosition.x);
+        // CursorMoveOperation.HORIZONTAL_ABS: bufferInfo.dwCursorPosition.x -= number;
+        // CursorMoveOperation.LEFT: bufferInfo.dwCursorPosition.x -= number;
+        otherwise TODO;
+    end;
+    SetConsoleCursorPosition(hdlr, bufferInfo.dwCursorPosition);
+end;
+
+procedure cursorMove(const x, y: sizeint);
+var hdlr: THandle; coordinate: COORD;
+begin
+    hdlr := GetStdHandle(hOutput);
+    coordinate.x := x; coordinate.y := y;
+    SetConsoleCursorPosition(hdlr, coordinate);
 end;
 {$endif}

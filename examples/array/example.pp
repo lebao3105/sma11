@@ -2,22 +2,22 @@ program example;
 
 uses small.arr, sysutils;
 
-retn AFE(character: char);
+procedure AFE(character: char);
 begin
     writeln(character);
 end;
 
-retn AFEI(const idx: sizeint; character: char);
+procedure AFEI(const idx: sizeint; character: char);
 begin
     writeln(Format('%u. %s', [idx, character]));
 end;
 
-fn ATI(const character: char): bool;
+function ATI(const character: char): bool;
 begin
     return(ord(character) >= 100);
 end;
 
-fn ATIC(character: char): bool;
+function ATIC(character: char): bool;
 begin
     if character = 'e' then return(true);
     writeln(character);

@@ -70,17 +70,17 @@ type
    	private
         splits: array of string;
         idx: sizeint;
-        fn GetComponent(const i: sizeint): string;
-        fn GetSz: sizeint;
+        function GetComponent(const i: sizeint): string;
+        function GetSz: sizeint;
 
    	public
    	    constructor Create(const path: string);
         class operator in(const s: TPathEnumerator; const component: string): bool;
 
-        fn GetCurrent: string;
-        fn MoveNext: bool;
-        retn Update(const path: string);
-   	    retn Reset;
+        function GetCurrent: string;
+        function MoveNext: bool;
+        procedure Update(const path: string);
+   	    procedure Reset;
 
         property Components[idx: sizeint]: string read GetComponent; default;
         property Current: string read GetCurrent;
@@ -102,9 +102,9 @@ type
    	public
    	    constructor Create(path: string);
         destructor Destroy; override;
-        fn GetCurrent: string;
-        fn MoveNext: bool;
-   	    retn Reset;
+        function GetCurrent: string;
+        function MoveNext: bool;
+   	    procedure Reset;
 
         property Current: string read GetCurrent;
    	end;
@@ -117,8 +117,8 @@ type
             it: TDirEnumerator;
 
         public
-            retn Recreate(const target: string);
-            fn GetEnumerator: TDirEnumerator;
+            procedure Recreate(const target: string);
+            function GetEnumerator: TDirEnumerator;
         end;
 
 	private
@@ -135,17 +135,17 @@ type
         dwAttrs: DWORD;
         {$endif}
 
-        fn GetPath: string;
-        retn SetPath(const p: string; const repopulate: bool = true);
+        function GetPath: string;
+        procedure SetPath(const p: string; const repopulate: bool = true);
 
-        fn GetName: string;
-        fn GetRoot: string;
-        fn GetFileExt: string;
+        function GetName: string;
+        function GetRoot: string;
+        function GetFileExt: string;
 
 	public
 	    constructor Create(const p: string; const populateData: bool = true);
         destructor Destroy; override;
-	    retn PopulateFSInfo;
+	    procedure PopulateFSInfo;
 
 		{ Obvious. }
 		property Path: string read GetPath write SetPath;
@@ -165,44 +165,44 @@ type
 
         { Returns whether the path has leading dots (./ and ../).
           If strict is true, check for dots across the path. }
-        fn IsAbsolute(const strict: bool = false): bool;
+        function IsAbsolute(const strict: bool = false): bool;
         
         { Obvious. }
-        fn IsHidden: bool;
+        function IsHidden: bool;
         
         {$ifdef WINDOWS}
         { File attributes. Possible values can be obtained here:
           https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants }
-        fn Attributes: DWORD;
+        function Attributes: DWORD;
         {$endif}
 
 		{ Obvious. }
-	    fn HasPermission(const scope: EPermissionScope; const flag: byte): bool;
+	    function HasPermission(const scope: EPermissionScope; const flag: byte): bool;
 
 	    { Obvious. }
-		retn SetPermission(const scope: EPermissionScope; const flag: byte);
+		procedure SetPermission(const scope: EPermissionScope; const flag: byte);
 
 		{ Obvious. }
-	    fn Size: qword;
+	    function Size: qword;
 
 		{ Self-explanatory, converted to Pascal's DateTime. }
-	    fn LastAccessTime: TDateTime;
+	    function LastAccessTime: TDateTime;
 
 		{ Self-explanatory, converted to Pascal's DateTime. }
-	    fn LastModifyTime: TDateTime;
+	    function LastModifyTime: TDateTime;
 
 		{ What this entity is: a file, a symlink, a dir etc. }
-	    fn Kind: EFSEntityKind;
+	    function Kind: EFSEntityKind;
 
 		{ If the entity is a symlink and this is empty,
 		  consider the entity to be a broken symlink. }
-		fn SymlinkPointsTo: string;
+		function SymlinkPointsTo: string;
 
-	    fn GroupID: cardinal;
-		fn UserID: cardinal;
+	    function GroupID: cardinal;
+		function UserID: cardinal;
 
-		fn GetEnumerator: TPathEnumerator;
-		fn GetDirEnumerator: IteratorWrapper;
+		function GetEnumerator: TPathEnumerator;
+		function GetDirEnumerator: IteratorWrapper;
 
 		// Below are ones that are left unimplemented, intentionally or not
 		// for reasons like simplicity / usage counts
@@ -215,15 +215,15 @@ type
   buffer containing the generated pathname upon successful operation.
   Otherwise, errno will be set and the result is Nil. }
 {$ifdef UNIX}
-fn RealPath(const file_name: pchar; resolved_name: pchar): pchar; external 'libc' name 'realpath';
+function RealPath(const file_name: pchar; resolved_name: pchar): pchar; external 'libc' name 'realpath';
 {$endif}
 
 { Gets the type of the entity. }
-fn GetFSEntityType(const p: string): EFSEntityKind;
+function GetFSEntityType(const p: string): EFSEntityKind;
 
 { Converts system.IOResult to a localized string. If IOResult is 0, returns an empty string.
   This requires IOChecks to be turned off using. }
-fn IOResultToString: string;
+function IOResultToString: string;
 
 resourcestring
   // DOS Errors

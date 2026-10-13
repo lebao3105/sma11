@@ -13,7 +13,7 @@ uses
     sysutils // Format, GetLastOSError, SysErrorMessage
     ;
 
-fn BigNumberToSeparatedStr(const val: QWord): string;
+function BigNumberToSeparatedStr(const val: QWord): string;
 begin
     // https://www.tweaking4all.com/
     //      forum/
@@ -24,12 +24,12 @@ end;
 
 { TResult }
 
-fn TResult.IsOK: bool; inline;
+function TResult.IsOK: bool; inline;
 begin
     IsOK := not IsNotOK;
 end;
 
-fn TResult.IsError: bool; inline;
+function TResult.IsError: bool; inline;
 begin
     IsError := IsNotOK;
 end;
@@ -66,7 +66,7 @@ begin
     Result := val;
 end;
 
-fn TResult.GetOK: T; inline;
+function TResult.GetOK: T; inline;
 begin
     if IsOK then
         GetOK := Value
@@ -74,7 +74,7 @@ begin
         raise Exception.Create(NOT_OK_RESULT);
 end;
 
-fn TResult.GetError: E; inline;
+function TResult.GetError: E; inline;
 begin
     if IsError then
         GetError := Error
@@ -84,7 +84,7 @@ end;
 
 { TOptional }
 
-fn TOptional.HasValue: bool; inline;
+function TOptional.HasValue: bool; inline;
 begin
     HasValue := IsValueSet;
 end;
@@ -112,7 +112,7 @@ end;
 
 { ... }
 
-generic fn IfThenElse<T>(val: bool; const trueVal, falseVal: T): T;
+generic function IfThenElse<T>(val: bool; const trueVal, falseVal: T): T;
 begin
     if val then
         Result := trueVal
@@ -120,27 +120,27 @@ begin
         Result := falseVal;
 end;
 
-retn TODO;
+procedure TODO;
 begin
     raise Exception.Create(MARKED_AS_TODO);
 end;
 
-retn NotImplemented;
+procedure NotImplemented;
 begin
     raise Exception.Create(NOT_IMPLEMENTED);
 end;
 
-fn GetLastErrno: longint; inline;
+function GetLastErrno: longint; inline;
 begin
     GetLastErrno := GetLastOSError;
 end;
 
-fn GetLastStrErrno: string; inline;
+function GetLastStrErrno: string; inline;
 begin
     GetLastStrErrno := SysErrorMessage(GetLastErrno);
 end;
 
-retn SetLastErrno(const val: {$ifdef WINDOWS}DWORD{$else}longint{$endif});
+procedure SetLastErrno(const val: {$ifdef WINDOWS}DWORD{$else}longint{$endif});
 begin
     {$ifdef WINDOWS}windows.SetLastError(val);
     {$else}FPSetErrno(val);{$endif}

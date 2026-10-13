@@ -6,18 +6,18 @@
 
 implementation
 
-fn RegOpenKey(const key: HKEY; const path: pwidechar;
+function RegOpenKey(const key: HKEY; const path: pwidechar;
               const permissions: REGSAM; target: PHKEY): bool;
 begin
     return(RegOpenKeyExW(key, path, 0, permissions, PHKEY(target)) = ERROR_SUCCESS);
 end;
 
-retn RegCloseKey(target: HKEY);
+procedure RegCloseKey(target: HKEY);
 begin
     windows.RegCloseKey(target);
 end;
 
-fn RegGetString(const key: HKEY; const value: LPCWSTR): widestring;
+function RegGetString(const key: HKEY; const value: LPCWSTR): widestring;
 var dwStatus, dwSize, dwType: DWORD;
     buffer: widestring;
 begin
@@ -37,7 +37,7 @@ begin
         return(buffer);
 end;
 
-fn RegGetDWORD(const key: HKEY; const value: LPCWSTR; var re: DWORD): bool;
+function RegGetDWORD(const key: HKEY; const value: LPCWSTR; var re: DWORD): bool;
 var dwStatus, dwType, dwUNUSED: DWORD;
 begin
     dwUNUSED := sizeof(DWORD);

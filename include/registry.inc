@@ -48,15 +48,15 @@ const
     REG_RESOURCE_REQUIREMENTS_LIST : DWORD = Windows.REG_RESOURCE_REQUIREMENTS_LIST;
     REG_QWORD                      : DWORD = Windows.REG_QWORD;
 
-fn RegOpenKey(const key: HKEY; const path: pwidechar;
+function RegOpenKey(const key: HKEY; const path: pwidechar;
               const permissions: REGSAM; target: PHKEY): bool;
-retn RegCloseKey(target: HKEY);
+procedure RegCloseKey(target: HKEY);
 
 // Returns a widestring value of key\value registry object.
 // If the retrieval fails, the last OS error will be reset.
-fn RegGetString(const key: HKEY; const value: LPCWSTR): widestring;
+function RegGetString(const key: HKEY; const value: LPCWSTR): widestring;
 
 // Assigns re the DWORD value of key\value registry object and
 // returns whether the retrieval is successful.
 // If the retrieval fails, the last OS error will be reset.
-fn RegGetDWORD(const key: HKEY; const value: LPCWSTR; var re: DWORD): bool;
+function RegGetDWORD(const key: HKEY; const value: LPCWSTR; var re: DWORD): bool;

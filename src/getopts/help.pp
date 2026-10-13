@@ -40,12 +40,12 @@ resourcestring
     {$endif}
 {$endif}
 
-fn TOption.IsEmpty: bool;
+function TOption.IsEmpty: bool;
 begin
     Result := (Short = #0) and (Long = '') and (Help = '');
 end;
 
-retn TOption.WriteFullHelpMessage;
+procedure TOption.WriteFullHelpMessage;
 begin
     if IsEmpty then
         return;
@@ -76,9 +76,9 @@ begin
     writeln(OutputFile^, CRNL + #9 + Help);
 end;
 
-retn ShowHelp(to_stdout: bool);
+procedure ShowHelp(to_stdout: bool);
 {$ifndef NO_PROG}
-    retn onARGAIter(opt: TOption);
+    procedure onARGAIter(opt: TOption);
     begin
         opt.WriteFullHelpMessage;
     end;

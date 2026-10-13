@@ -18,23 +18,23 @@ var
       (info, debug etc) }
     doPrintHeader: bool = true;
 
-retn Debug(const message: string); overload;
-retn Debug(const message: string; args: array of const); overload;
+procedure Debug(const message: string); overload;
+procedure Debug(const message: string; args: array of const); overload;
 
-retn Info(const message: string); overload;
-retn Info(const message: string; args: array of const); overload;
+procedure Info(const message: string); overload;
+procedure Info(const message: string; args: array of const); overload;
 
-retn Warning(const message: string); overload;
-retn Warning(const message: string; args: array of const); overload;
+procedure Warning(const message: string); overload;
+procedure Warning(const message: string; args: array of const); overload;
 
-retn Error(const message: string); overload;
-retn Error(const message: string; args: array of const); overload;
+procedure Error(const message: string); overload;
+procedure Error(const message: string; args: array of const); overload;
 
 { Prints a fatal error, with OUT exitting the program.
   To also quit the program, use FatalAndTerminate. }
-retn Fatal(const message: string); overload;
-retn Fatal(const message: string; args: array of const); overload;
+procedure Fatal(const message: string); overload;
+procedure Fatal(const message: string; args: array of const); overload;
 
 { Same as Fatal, but halts the program with @param exit_code code. }
-retn FatalAndTerminate(const exit_code: int; const message: string); overload;
-retn FatalAndTerminate(const exit_code: int; const message: string; args: array of const); overload;
+procedure FatalAndTerminate(const exit_code: int; const message: string); overload;
+procedure FatalAndTerminate(const exit_code: int; const message: string; args: array of const); overload;

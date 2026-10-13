@@ -8,7 +8,7 @@ type TDivResult = specialize TResult<real, string>;
                                    //^ division result
 var input: integer;
 
-fn TryDividing: TDivResult;
+function TryDividing: TDivResult;
 begin
     // You can also use implicit contructions like this:
     // Result := 1 / input; // Same as TDivResult.Ok(1/ result)

@@ -1,4 +1,4 @@
-fn GetFSETypeInternal(st: pstat): EFSEntityKind; inline;
+function GetFSETypeInternal(st: pstat): EFSEntityKind; inline;
 begin
     case (st^.st_mode and S_IFMT) of
         S_IFBLK: Result := EFSEntityKind.Block;
@@ -11,7 +11,7 @@ begin
     end;
 end;
 
-retn TFSProperties.PopulateFSInfo;
+procedure TFSProperties.PopulateFSInfo;
 {$push}
     {$warn 5057 off}
 var st: stat;
@@ -60,12 +60,12 @@ begin
 end;
 {$pop}
 
-fn TFSProperties.IsHidden: bool;
+function TFSProperties.IsHidden: bool;
 begin
     return(Name.StartsWith('.') and (Name[2] <> '/') and (Name[2] <> '\'));
 end;
 
-retn TFSProperties.SetPermission(const scope: EPermissionScope; const flag: byte);
+procedure TFSProperties.SetPermission(const scope: EPermissionScope; const flag: byte);
 begin
     TODO;
 end;
@@ -83,25 +83,25 @@ begin
         fpCloseDir(dir^);
 end;
 
-fn TDirEnumerator.GetCurrent: string;
+function TDirEnumerator.GetCurrent: string;
 begin
     if entry = nil then return('');
     return(entry^.d_name);
 end;
 
-fn TDirEnumerator.MoveNext: bool;
+function TDirEnumerator.MoveNext: bool;
 begin
     entry := fpReadDir(dir^);
     return(entry <> nil);
 end;
 
-retn TDirEnumerator.Reset;
+procedure TDirEnumerator.Reset;
 begin
     fpCloseDir(dir^);
     dir := fpOpenDir(target);
 end;
 
-fn GetFSEntityType(const p: string): EFSEntityKind;
+function GetFSEntityType(const p: string): EFSEntityKind;
 {$push}
     {$warn 5057 off}
 var st: stat;
