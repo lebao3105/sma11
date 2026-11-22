@@ -25,8 +25,12 @@ begin
         Dependencies.Add('regexpr');
         SourcePath.Add('src');
         SourcePath.Add('src/unix', OSes - AllWindowsOSes);
+        SourcePath.Add('src/win', AllWindowsOSes);
         IncludePath.Add('include');
+        
         Flags.Add('@cc.cfg');
+        if FileExists('extra.cfg') then
+            Flags.Add('@extra.cfg');
 
         for C in TFSProperties.Create('src').GetDirEnumerator do
         begin
