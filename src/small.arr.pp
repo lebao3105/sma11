@@ -39,14 +39,67 @@ begin
     return(arr[High(arr) - idx]);
 end;
 
-// FIXME: The demo shows a very broken result
-// WHAT
 generic function ArrayTakeIf<T>(const arr: specialize TArray<T>; const func: specialize FArrayTakeIfCallback<T>): specialize TArray<T>;
 var item: T;
 begin
+    SetLength(Result, 0);
     for item in arr do
         if func(item) then
             specialize ArrayAppend<T>(Result, item);
 end;
+
+{$region TRange}
+constructor TRange.Create(const start, finish: T; const step: int64);
+begin
+    enumer.Current := start;
+    enumer.startPoint := start;
+    enumer.finishPoint := finish;
+    enumer.moveStep := step;
+    enumer.firstTimeMoving := false;
+end;
+
+class operator TRange.in(const r: specialize TRange<T>; const i: T): bool;
+begin
+    return((i >= r.enumer.startPoint) and (i <= r.enumer.finishPoint));
+end;
+
+function TRange.GetEnumerator: EnumeratorImpl;
+begin
+    return(enumer);
+end;
+
+function TRange.EnumeratorImpl.GetCurrent: T;
+begin
+    return(_current);
+end;
+
+procedure TRange.EnumeratorImpl.SetCurrent(newcur: T);
+begin
+    _current := newcur;
+end;
+
+function TRange.EnumeratorImpl.MoveNext: bool;
+begin
+    if not firstTimeMoving then begin
+        firstTimeMoving := true;
+        return(true);
+    end
+    else if _current = finishPoint then
+        return(false);
+    
+    inc(_current, moveStep);
+    return(true);
+end;
+
+generic function range<T>(const start, finish: T; const step: int64 = 1): specialize TRange<T>;
+begin
+    return(specialize TRange<T>.Create(start, finish, step));
+end;
+
+generic function rangeExclusive<T>(const start, finish: T; const step: int64 = 1): specialize TRange<T>;
+begin
+    return(specialize TRange<T>.Create(start, finish - step, step));
+end;
+{$endregion}
 
 end.
