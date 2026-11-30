@@ -1,0 +1,48 @@
+default:
+  image: freepascal/fpc:trunk-trixie-full
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+stages:
+  - docs
+  - build
+
+before_script:
+  - sudo apt update
+  - sudo apt install xmake -y
+
+generate-html-docs:
+  stage: docs
+  script:
+    - xmake docs -vy b all API
+  pages: true
+  environment: production
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      allow_failure: true # Risky!
+      changes:
+        - build-aux
+        - docs
+        - include/
+        - .gitlab-ci.yml
+        - "*.lua"
+  artifacts:
+    paths:
+      - docs/html/
+  cache:
+    paths:
+      - build-aux/
+
+make-binaries:
+  stage: build
+  script:
+    - xmake b -vy
+  rules:
+    changes:
+      - build-aux
+      - include
+      - src
+      - "*.lua"
+      - .gitlab-ci.yml
