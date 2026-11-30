@@ -1,5 +1,7 @@
 default:
-  image: freepascal/fpc:trunk-trixie-full
+  image: freepascal/fpc:3.2.2-bookworm-full
+  variables:
+    XMAKE_ROOT: "y"
 
 workflow:
   rules:
@@ -10,8 +12,8 @@ stages:
   - build
 
 before_script:
-  - sudo apt update
-  - sudo apt install xmake -y
+  - apt update
+  - apt install xmake -y
 
 generate-html-docs:
   stage: docs
@@ -46,3 +48,13 @@ make-binaries:
       - src
       - "*.lua"
       - .gitlab-ci.yml
+
+package:
+  stage: build
+  script:
+    - fpc fpmake.pp -Fiinclude -Fusrc @build-aux/cc.cfg
+    - ./fpmake zipinstall --globalunitdir=/usr/lib/fpc/3.3.1/
+  artifacts:
+    paths:
+      # .tar and/or .tar.gz
+      - sma11-*.tar*
