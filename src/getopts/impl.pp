@@ -1,6 +1,8 @@
 uses
     sysutils, // Format
+    {$ifndef NO_PROG}
     small.i18n, // Strings for flags+bonus help+more...
+    {$endif}
     small.arr,
     small.logging,
     small.console

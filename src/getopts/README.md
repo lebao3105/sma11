@@ -7,8 +7,8 @@ This document contains technical details of `small.getopts`, used for building a
 ### In program's config.inc
 
 * `ARGA` (required): array of `TOption`. No runtime nor compile-time modifications.
-    - Must end with `ARGA_SUFFIX`
-        - Contains an empty TOption
+    - Must end with `ARGA_SUFFIX`, which:
+        - Contains an empty TOption (terminator)
         - Contains a TOption for printing out project version (-V / --version)
         - Contains, of course, --help and its short -h.
     - `ARGA_VERBOSE` can be added for verbosity (-v / --verbose)
