@@ -5,9 +5,6 @@ unit small.arr;
     {$define HAS_FN_REFERENCES}
 {$endif}
 {$modeswitch result}
-{$modeswitch advancedrecords}
-{$modeswitch defaultparameters}
-{$modeswitch class}
 
 interface
 
@@ -50,38 +47,3 @@ generic function ArrayGetFromEnd<T>(const arr: specialize TArray<T>; const idx: 
 
 { Creates an array of T with items from arr that satisfies func. }
 generic function ArrayTakeIf<T>(const arr: specialize TArray<T>; const func: specialize FArrayTakeIfCallback<T>): specialize TArray<T>;
-
-type
-    generic TRange<T> = record
-    private
-        type
-            EnumeratorImpl = record
-            private
-                _current: T;
-                firstTimeMoving: bool;
-            
-            public
-                startPoint, finishPoint: T;
-                moveStep: int64;
-
-                function GetCurrent: T;
-                procedure SetCurrent(newcur: T);
-                function MoveNext: bool;
-
-                property Current: T read GetCurrent write SetCurrent;
-            end;
-
-    private
-        enumer: EnumeratorImpl;
-
-    public
-        constructor Create(const start, finish: T; const step: int64 = 1);
-        class operator in(const r: specialize TRange<T>; const i: T): bool;
-        function GetEnumerator: EnumeratorImpl;
-    end;
-
-// Normally constructs TRange<T>.
-generic function range<T>(const start, finish: T; const step: int64 = 1): specialize TRange<T>;
-
-// Constructs TRange<T> that goes from start to finish - step.
-generic function rangeExclusive<T>(const start, finish: T; const step: int64 = 1): specialize TRange<T>;
