@@ -1,7 +1,8 @@
 default:
   image: freepascal/fpc:3.2.2-bookworm-full
-  variables:
-    XMAKE_ROOT: "y"
+
+variables:
+  XMAKE_ROOT: "y"
 
 workflow:
   rules:
