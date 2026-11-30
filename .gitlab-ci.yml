@@ -14,7 +14,7 @@ stages:
 
 before_script:
   - apt update
-  - apt install curl bash # Just in case
+  - apt install curl bash -y # Just in case
   - curl -fsSL https://xmake.io/shget.text | bash
 
 generate-html-docs:
