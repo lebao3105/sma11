@@ -40,7 +40,7 @@ make-binaries:
   script:
     - xmake b -vy
   rules:
-    changes:
+    - changes:
       - build-aux
       - include
       - src
