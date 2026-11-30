@@ -3,6 +3,8 @@ default:
 
 variables:
   XMAKE_ROOT: "y"
+  GIT_STRATEGY: fetch
+  GIT_SUBMODULE_STRATEGY: recursive
 
 workflow:
   rules:
@@ -16,6 +18,7 @@ before_script:
   - apt update
   - apt install curl bash -y # Just in case
   - curl -fsSL https://xmake.io/shget.text | bash
+  - source ~/.xmake/profile
 
 generate-html-docs:
   stage: docs
