@@ -1,5 +1,5 @@
 default:
-  image: freepascal/fpc:3.2.2-bookworm-full
+  image: freepascal/fpc:3.2.2-noble-full
 
 variables:
   XMAKE_ROOT: "y"
@@ -14,7 +14,8 @@ stages:
 
 before_script:
   - apt update
-  - apt install xmake -y
+  - apt install curl bash # Just in case
+  - curl -fsSL https://xmake.io/shget.text | bash
 
 generate-html-docs:
   stage: docs
