@@ -1,4 +1,4 @@
-local buildaux = os.projectdir() .. "/build-aux/"
+local buildaux = os.projectdir() .. "/../pascal-xmake-aux/"
 
 add_moduledirs(buildaux .. "utils")
 add_repositories("3rd 3rdparty", { rootdir = buildaux })
@@ -17,15 +17,12 @@ for _, p in ipairs(os.files("src/*")) do
         add_files(p)
         set_toolchains("fpc")
 
-        on_config(function (target)
-            targets.on_target_config(target)
-            target:add("pcflags", "@build-aux/cc.cfg")
+        on_load(function (target)
+            targets.on_target_load(target)
             target:add("defines", "NO_PROG")
-            if is_plat("windows") then
-                target:add("pcflags", "-WC") -- Same as {$apptype console}?
-                if not get_config("use-win-console") then
-                    target:add("defines", "USE_VT_SEQ")
-                end
+            if (is_plat("windows") or is_plat("msys")) and
+               not get_config("use-win-console") then
+                target:add("defines", "USE_VT_SEQ")
             end
         end)
 
@@ -39,4 +36,4 @@ for _, p in ipairs(os.files("src/*")) do
     ::continue::
 end
 
-includes(buildaux .. "tasks/docs.lua", buildaux .. "tasks/i18n.lua")
+includes(buildaux .. "tasks/docs", buildaux .. "tasks/i18n")
