@@ -82,7 +82,7 @@ type
         procedure Update(const path: string);
    	    procedure Reset;
 
-        property Components[idx: sizeint]: string read GetComponent; default;
+        property Components[index: sizeint]: string read GetComponent; default;
         property Current: string read GetCurrent;
         property NumberOfComponents: sizeint read GetSz;
    	end;
