@@ -14,6 +14,11 @@ a.out
 manifest.xml
 fpcmade*
 Package.fpc
+*.lst
+*.tar*
+*.zip
+fpmake*
+!fpmake.pp
 
 build
 !.gitkeep
