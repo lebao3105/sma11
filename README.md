@@ -215,44 +215,63 @@ No example:)
 ## Compatibility
 
 ### Compiler
-* FPC: Fully compatible with 3.2.2 and Trunk\*
+* FPC: Fully compatible with 3.2.2 and Trunk
 * Delphi: Unknown, and may even not compile
-* Blaise: Not supported\*2
-* Unleashed FPC: Unknown, but should work\*3
+* Blaise: Not supported\*
+* Unleashed FPC: Unknown, but should work\*2
 
-\* -however small.getopts does NOT: it only supports FPC Trunk due to the use of anonymous functions. A bit lazy to fix it so...:)
-\*2 Blaise does not implement all features and compiler flags of FPC that this project uses.
-\*3 This is a fork of FPC trunk. Most of its changes are put under a separate mode, which should not affect the build process.
+\* Blaise does not implement all features and compiler flags of FPC that this project uses.
+\*2 This is a fork of FPC trunk. Most of its changes are put under a separate mode, which should not affect the build process.
 
 ### OS
 * Windows: officially supports Windows 10+, may compile on older Windows
 * ReactOS?? (Lazarus 4 works on it)
-* POSIX-compilant UNIXes (Linux, BSD, macOS)
+* POSIX-compilant UNIXes (Linux, BSD, macOS, iOS, Android)
 
 Other platforms that FPC support are not supported due to the lack of testers and workarounds (if any).
 
-## Installation
-Add a new Git module / copy-paste the project into your directory.
-Then tell your compiler where to find sma11.
+## Use in your project
 
-You can also use FPPkg / FPMake.
+### The most simple way
 
-## Compiling
+1. Add a new Git submodule OR copy-paste the project into your directory.
+2. Then tell your compiler where to find sma11 by adding 2 flags:
+* -Fi\[sma11 source\]/include
+* -Fu\[sma11 source\]/src
 
-You can compile individual unit using FPC:
+### XMake
 
+XMake is mostly used for development purposes (i18n, docs, compiling), not for external usage.
+
+To know what you can do and syntaxes, consult `xmake -h`.
+
+### FPMake
+
+Compile fpmake first:
 ```bash
-$ if ! [[ -d out ]]; then mkdir out; fi
-$ fpc src/<name.pp> -Fusrc -Fiinclude -FUout @cc.cfg
+$ fpc fpmake -Fusrc -Fiinclude @build-aux/cc.cfg
 ```
 
-Or use FPMake
-
-Or use XMake:
-
+Usage:
 ```bash
-xmake b [unit name]
+$ ./fpmake [task] --globalunitpath=<FPC installation directory> [other options]
 ```
+
+`[task]` and `[other options]` can be found in `./fpmake --help`.
+
+To use in your project, add `sma11` to your target/project dependency list:
+```pascal
+var P: TPackage; T: TTarget;
+
+...
+// globally
+P.Dependencies.Add('sma11');
+...
+// target-wise
+T.Dependencies.Add('sma11');
+```
+
+Make sure that FPMake knows where sma11 is installed (as a FPMake package).
 
 ## Pascal alternatives for C++ stuff
 

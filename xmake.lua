@@ -12,6 +12,14 @@ for _, p in ipairs(os.files("src/*")) do
     end
 
     local name = path.basename(p)
+    if (name == "small.registry") and
+       not (is_plat("windows") or is_plat("msys")) then
+        goto continue
+    end
+
+    if name == "small.i18n" then
+        goto continue
+    end
 
     target(name)
         add_files(p)

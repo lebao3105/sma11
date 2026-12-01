@@ -21,6 +21,9 @@ unit small.console;
 
 interface
 
+var
+    OutputFile: ^Text = @stdout;
+
 procedure setUseStdErr(const v: bool);
 
 { Checks if Handle points to a terminal. }

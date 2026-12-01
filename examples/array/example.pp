@@ -14,7 +14,7 @@ end;
 
 function ATI(const character: char): bool;
 begin
-    return(ord(character) >= 100);
+    return(ord(character) >= 97);
 end;
 
 function ATIC(character: char): bool;
@@ -25,7 +25,7 @@ begin
 end;
 
 var arr: specialize TArray<char>;
-    item: char;
+    ch: smallint;
 
 begin
     arr := ['a', 'b', 'c', 'd', 'e', 'f']; // don't know that literal array exists? Now you know!
@@ -40,12 +40,16 @@ begin
     writeln('ArrayForEachIndex(), showing the original array + each item index:');
     specialize ArrayForEachIndex<char>(arr, @AFEI);
 
-    writeln('ArrayTakeIf(), take items that has ASCII values >= 100.' + LineEnding +
+    writeln('ArrayTakeIf(), take items whose ASCII value >= 97 (97 = ' + char(97) + ').' + LineEnding +
             'Then ArrayForEach() will read the result and will stop reading if the item is ' +
             'the literal character e:');
     // The iteration *only* terminates if ATIC returns true.
     specialize ArrayForEach<char>(
         specialize ArrayTakeIf<char>(arr, @ATI),
-        @AFE
+        @ATIC
     );
+
+    writeln('Range from A to I (inclusive):');
+    for ch in specialize range<smallint>(ord('A'), ord('I'), 1) do
+        writeln(char(ch));
 end.

@@ -63,10 +63,10 @@ begin
     readln(Result);
 
     if reAsk then begin
-        lowered := Ord(LowerCase(Result));
+        lowered := LowerCase(Result);
         for ans in answers do
             if (ans = Result) or
-               (caseSensitive and (lowered = Ord(LowerCase(ans))))
+               (caseSensitive and (lowered = LowerCase(ans)))
             then begin
                 found := true;
                 break;

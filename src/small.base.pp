@@ -146,4 +146,14 @@ begin
     {$else}FPSetErrno(val);{$endif}
 end;
 
+function IsTextFileModeMatches(var f: TextFile; const m: longint): bool;
+begin
+    return(TTextRec(Output).Mode = m);
+end;
+
+function IsTextFileOpen(var f: TextFile): bool;
+begin
+    return(not IsTextFileModeMatches(f, fmClosed));
+end;
+
 end.

@@ -19,17 +19,6 @@ resourcestring
     ESET_OUTPUT_MODE = 'error: unable to change output flags: %s';
     EGET_OUTPUT_MODE = 'error: unable to get output flags: %s';
 
-{$ifdef WINDOWS}
-
-var
-    wDefaultColor: longWORD; // BOTH foreground and background!
-    hOutput: THandle = STD_OUTPUT_HANDLE;
-
-{$I win/console.pp}
-
-var
-    OutputFile: ^Text = @stdout;
-
 procedure setUseStdErr(const v: bool);
 begin
     if v then begin
@@ -45,6 +34,14 @@ begin
     hOutput := STD_ERROR_HANDLE;
     {$endif}
 end;
+
+{$ifdef WINDOWS}
+
+var
+    wDefaultColor: longWORD; // BOTH foreground and background!
+    hOutput: THandle = STD_OUTPUT_HANDLE;
+
+{$I win/console.pp}
 
 function isATerminal(Handle: THandle): bool;
 var mode: DWORD;
@@ -72,6 +69,7 @@ end;
 {$endif}
 
 {$ifdef USE_VT_SEQ}
+
 procedure screenClear;
 begin
     if isATerminal then
@@ -132,7 +130,7 @@ end;
 procedure cursorMove(const x, y: sizeint);
 begin
     if not isATerminal then return;
-    write(OutputFile^, Format(#27'[%d;%dH', y, x));
+    write(OutputFile^, Format(#27'[%d;%dH', [y, x]));
 end;
 
 {$endif}

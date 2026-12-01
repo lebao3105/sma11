@@ -82,3 +82,7 @@ function GetLastStrErrno: string;
 
 { Sets the last error. }
 procedure SetLastErrno(const val: {$ifdef WINDOWS}DWORD{$else}longint{$endif});
+
+function IsTextFileModeMatches(var f: TextFile; const m: longint): bool;
+
+function IsTextFileOpen(var f: TextFile): bool;

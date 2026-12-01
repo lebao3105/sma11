@@ -7,6 +7,8 @@ unit small.algorithms;
 
 interface
 
+uses small.arr;
+
 {$region Sort}
 
 { Self-explanatory. Complexity: O(n^2).
