@@ -15,7 +15,10 @@ end;
 
 constructor TArrayEnumerator.Create(const arr: specialize TArray<T>; const reverse: bool);
 begin
-    Create(arr, if reverse then -1 else 1);
+    if reverse then
+        Create(arr, -1)
+    else
+        Create(arr, 1);
 end;
 
 function TArrayEnumerator.GetCurrent: T;
