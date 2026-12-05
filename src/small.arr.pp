@@ -1,6 +1,43 @@
 {$I array.inc}
 
+resourcestring
+    E_ZERO_STEP = 'Iteration step must be non-zero';
+
 implementation
+
+constructor TArrayEnumerator.Create(const arr: specialize TArray<T>; const st: uint8 = 1);
+begin
+    content := arr;
+    idx := Low(arr);
+    assert(st <> 0, E_ZERO_STEP);
+    step := st;
+end;
+
+constructor TArrayEnumerator.Create(const arr: specialize TArray<T>; const reverse: bool);
+begin
+    Create(arr, if reverse then -1 else 1);
+end;
+
+function TArrayEnumerator.GetCurrent: T;
+begin
+    Result := content[idx];
+end;
+
+function TArrayEnumerator.GetCurrentIndex: sizeint;
+begin
+    Result := idx;
+end;
+
+function TArrayEnumerator.MoveNext: bool;
+begin
+    inc(idx, step);
+    Result := (idx <= High(content)) and (idx >= Low(content));
+end;
+
+procedure TArrayEnumerator.Reset;
+begin
+    idx := Low(content);
+end;
 
 generic procedure ArrayAppend<T>(var arr: specialize TArray<T>; const val: T);
 begin

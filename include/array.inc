@@ -5,6 +5,8 @@ unit small.arr;
     {$define HAS_FN_REFERENCES}
 {$endif}
 {$modeswitch result}
+{$modeswitch advancedRecords}
+{$modeswitch defaultparameters}
 
 interface
 
@@ -15,6 +17,44 @@ type
     generic FArrayForEachCallbackSimple<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} procedure(item: T);
     generic FArrayForEachIndexCallbackSimple<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} procedure(const index: sizeint; item: T);
     generic FArrayTakeIfCallback<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} function(const item: T): bool;
+
+    {
+        IEnumerator implementation for raw arrays, used in structures.
+        Example:
+        ```pascal
+        record
+        private
+            items: array of string;
+        public
+            function GetEnumerator: specialize TArrayEnumerator<string>;
+            begin
+                Result := specialize TArrayEnumerator<string>.Create(items);
+            end;
+        end;
+
+        ...
+        for item in myRecord do
+            writeln(item);
+        ```
+
+        It is also able to iterate using a custom step.
+    }
+    generic TArrayEnumerator<T> = record
+    private
+        content: array of T;
+        idx: sizeint;
+        step: uint8;
+        function GetCurrent: T;
+
+    public
+        constructor Create(const arr: specialize TArray<T>; const st: uint8 = 1);
+        constructor Create(const arr: specialize TArray<T>; const reverse: bool);
+        function GetCurrentIndex: sizeint;
+        function MoveNext: bool;
+        procedure Reset;
+
+        property Current: T read GetCurrent;
+    end;
 
 { Append val into arr. }
 generic procedure ArrayAppend<T>(var arr: specialize TArray<T>; const val: T);
