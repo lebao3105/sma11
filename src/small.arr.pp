@@ -5,7 +5,7 @@ resourcestring
 
 implementation
 
-constructor TArrayEnumerator.Create(const arr: specialize TArray<T>; const st: uint8 = 1);
+constructor TArrayEnumerator.Create(const arr: specialize TArray<T>; const st: int8 = 1);
 begin
     content := arr;
     idx := Low(arr);

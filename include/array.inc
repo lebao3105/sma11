@@ -47,7 +47,7 @@ type
         function GetCurrent: T;
 
     public
-        constructor Create(const arr: specialize TArray<T>; const st: uint8 = 1);
+        constructor Create(const arr: specialize TArray<T>; const st: int8 = 1);
         constructor Create(const arr: specialize TArray<T>; const reverse: bool);
         function GetCurrentIndex: sizeint;
         function MoveNext: bool;
