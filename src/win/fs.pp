@@ -24,14 +24,15 @@ end;
 
 function FileTimeToDateTime(const t: FILETIME): TDateTime;
 {$push}{$warn 5057 off}
-var t1: TFILETIME; t2: TSYSTEMTIME;
+var utc: TSYSTEMTIME;
 begin
-    FileTimeToLocalFileTime(t, t1);
-    FileTimeToSystemTime(t1, t2);
-    return(SystemTimeToDateTime(t2));
+    Result := 0;
+    if not FileTimeToSystemTime(t, utc) then Exit;
+    Result := SystemTimeToDateTime(utc);
 end;
 {$pop}
 
+{$region TFSProperties}
 procedure TFSProperties.PopulateFSInfo;
 {$push}
     {$warn 5057 off}
@@ -55,7 +56,9 @@ begin
     kd := GetFSETypeInternal(fAttr.dwFileAttributes);
     // TODO: Maybe use GetFileType?
 
-    if kd <> FOLDER then begin
+    if kd = FOLDER then
+        sz := 0;
+    else begin
         fullSz.HighPart := fAttr.nFileSizeHigh;
         fullSz.LowPart := fAttr.nFileSizeLow;
         sz := fullSz.QuadPart;
@@ -76,10 +79,14 @@ begin
 end;
 
 procedure TFSProperties.SetPermission(const scope: EPermissionScope; const flag: byte);
+{$push}{$warn 5024 off}
 begin
     TODO;
 end;
+{$pop}
+{$endregion}
 
+{$region TDirEnumerator}
 constructor TDirEnumerator.Create(path: string);
 begin
     target := path;
@@ -110,6 +117,7 @@ begin
     hFind := FindFirstFile(pchar(target + '\*'), @dFind);
     Assert(hFind <> INVALID_HANDLE_VALUE, Format('FindFirstFile() failed: %u', [ GetLastError() ]));
 end;
+{$endregion}
 
 function GetFSEntityType(const p: string): EFSEntityKind;
 begin

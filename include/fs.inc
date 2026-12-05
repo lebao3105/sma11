@@ -140,6 +140,7 @@ type
 
         function GetName: string;
         function GetRoot: string;
+        function GetParentPath: string;
         function GetFileExt: string;
 
 	public
@@ -160,16 +161,19 @@ type
         { The root directory - available if the path is absolute. }
         property Root: string read GetRoot;
 
+        { Obvious - the trailing separator is included. }
+        property Parent: string read GetParentPath;
+
         { The file extension, NOT including the leading dot. }
         property Extension: string read GetFileExt;
 
         { Returns whether the path has leading dots (./ and ../).
           If strict is true, check for dots across the path. }
         function IsAbsolute(const strict: bool = false): bool;
-        
+
         { Obvious. }
         function IsHidden: bool;
-        
+
         {$ifdef WINDOWS}
         { File attributes. Possible values can be obtained here:
           https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants }
@@ -185,10 +189,12 @@ type
 		{ Obvious. }
 	    function Size: qword;
 
-		{ Self-explanatory, converted to Pascal's DateTime. }
+		{ Self-explanatory, converted to Pascal's DateTime.
+		  This is not, however, converted to a local time. }
 	    function LastAccessTime: TDateTime;
 
-		{ Self-explanatory, converted to Pascal's DateTime. }
+		{ Self-explanatory, converted to Pascal's DateTime.
+          This is not, however, converted to a local time. }
 	    function LastModifyTime: TDateTime;
 
 		{ What this entity is: a file, a symlink, a dir etc. }

@@ -10,7 +10,7 @@ uses
     small.arr
     ;
 
-{$ifdef UNIX}
+{$if defined(UNIX)}
     {$I unix/fs.pp}
 {$elseif defined(WINDOWS)}
     {$I win/fs.pp}
@@ -18,8 +18,7 @@ uses
     {$fatal Unsupported OS!}
 {$endif}
 
-{ TPathEnumerator }
-
+{$region TPathEnumerator}
 constructor TPathEnumerator.Create(const path: string);
 begin
     Update(path);
@@ -63,9 +62,9 @@ procedure TPathEnumerator.Reset;
 begin
     idx := -1;
 end;
+{$endregion}
 
-{ TFSProperties }
-
+{$region TFSProperties}
 constructor TFSProperties.Create(const p: string; const populateData: bool);
 begin
     SetPath(p, populateData);
@@ -107,6 +106,11 @@ function TFSProperties.GetRoot: string;
 begin
     if IsAbsolute then return(pathIterator[0])
     else return('');
+end;
+
+function TFSProperties.GetParentPath: string;
+begin
+    return(target.Remove(target.Length - GetName.Length));
 end;
 
 function TFSProperties.GetFileExt: string;
@@ -183,6 +187,7 @@ function TFSProperties.IteratorWrapper.GetEnumerator: TDirEnumerator;
 begin
     return(it);
 end;
+{$endregion}
 
 { Global functions }
 

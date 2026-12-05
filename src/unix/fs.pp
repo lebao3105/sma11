@@ -51,7 +51,10 @@ begin
     // SetGroupID_OnExec := (st.st_mode and S_ISGID) <> 0;
     // Sticky := (st.st_mode and S_ISVTX) <> 0;
 
-    sz := st.st_size;
+    if Kind <> FOLDER then
+        sz := st.st_size
+    else
+        sz := 0;
     lat := UnixToDateTime(st.st_atime);
     lmt := UnixToDateTime(st.st_mtime);
     // HardLinkCount := st.st_nlink;
