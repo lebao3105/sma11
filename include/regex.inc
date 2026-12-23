@@ -1,19 +1,20 @@
-{< Helper functions for regular expressions.}
+{< Helper functions for regular expressions.
+More percisely, this is a wrapper of TRegexpr class, which is
+included in FPC installations.
+Documentation of it is here: https://regex.sorokin.engineer/regular_expressions.}
 {$modeswitch result}
-{$modeswitch defaultparameters}
 
 uses
-    small.base,
+    small.arr,
     regexpr
     ;
 
 function RegexGetModifierStr: string;
-// See modifiers in https://regex.sorokin.engineer/regular_expressions/#modifiers
 procedure RegexSetModifiers(const modifiers: string);
 
 function RegexGetMatches(const input: string): specialize TArray<string>;
 function RegexHasMatches(const input: string): bool;
-function RegexGetMatch(const idx: int = 0): string;
+function RegexGetMatch(const idx: int): string;
 
 function RegexGetLastError: string;
 function RegexGetLastErrorID: int;

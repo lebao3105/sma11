@@ -3,8 +3,6 @@
 {$fatal This unit is made for Windows}
 {$endif}
 
-{$modeswitch defaultparameters}
-
 uses Windows;
 
 const
