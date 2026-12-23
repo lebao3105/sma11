@@ -1,5 +1,5 @@
 program example;
-{$modeswitch results}
+{$modeswitch result}
 
 uses small.base;
 

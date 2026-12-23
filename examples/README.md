@@ -9,4 +9,17 @@ $ popd
 $ [name]/example
 ```
 
+Or:
+
+```bash
+$ xmake b example.[name]
+```
+
 [name] is one of the folders name in this very place.
+
+### Naming rule
+
+The folder name ([name] above) must be named after
+the corresponding unit name (without `small.` prefix).
+
+If the example is not written yet, you may add a file named .gitkeep into the folder.

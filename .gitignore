@@ -60,3 +60,7 @@ fpc-unicodertl.cfg
 
 # Extra build args
 extra.cfg
+
+# pasbuild
+target/
+units/
