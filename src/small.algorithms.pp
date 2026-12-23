@@ -1,4 +1,9 @@
+unit small.algorithms;
+
+interface
+
 {$I algo.inc}
+
 implementation
 
 generic procedure ArrayBubbleSort<T>(arr: specialize TArray<T>);

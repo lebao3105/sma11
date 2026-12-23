@@ -1,4 +1,3 @@
-unit small.console;
 {< Console utilities.
    They are functions that can change console's fore/background, cursor visibility,
    clear the console, and more: most are stuff found in RTL's crt unit.
@@ -18,8 +17,6 @@ unit small.console;
 {$ifdef UNIX}
     {$define USE_VT_SEQ}
 {$endif}
-
-interface
 
 var
     OutputFile: ^Text = @stdout;

@@ -1,9 +1,6 @@
-unit small.base;
 {$modeswitch class}
 {$modeswitch result}
 {$modeswitch advancedrecords}
-
-interface
 
 {$ifdef WINDOWS}
 uses windows; // DWORD and SetLastError
@@ -54,13 +51,13 @@ type
        	class operator Explicit(val: T): specialize TOptional<T>;
 	end;
 
-
 { Returns trueVal if val is true, falseVal otherwise.
   Fact: This exists in sysutils as well (just found it out)
   I'm a bit word-less. But as this is a very simple function, it's not
   worth calling sysutils.IfThen here.
   There are other overloads of IfThen in RTL. Should they remove all of that,
-  and should system unit contain generics at all? }
+  and should system unit contain generics at all?
+  Note: FPC 3.3.1 (on-development) has ternary operator. This is kept for backward compatibility. }
 generic function IfThenElse<T>(val: bool; const trueVal, falseVal: T): T;
 
 { Converts val to a thousands-separated string. }
@@ -86,3 +83,9 @@ procedure SetLastErrno(const val: {$ifdef WINDOWS}DWORD{$else}longint{$endif});
 function IsTextFileModeMatches(var f: TextFile; const m: longint): bool;
 
 function IsTextFileOpen(var f: TextFile): bool;
+
+resourcestring
+	NOT_OK_RESULT    = 'Result is NOT OK!';
+	NOT_ERROR_RESULT = 'Result IS fine!';
+    NOT_IMPLEMENTED  = 'This feature is not implemented and may not be.';
+    MARKED_AS_TODO   = 'This feature may be implememted in the future. Please wait and/or check for new updates.';

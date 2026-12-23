@@ -1,3 +1,6 @@
+unit small.logging;
+
+interface
 {$I logging.inc}
 
 implementation

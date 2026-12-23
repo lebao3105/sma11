@@ -1,11 +1,8 @@
-unit small.keyboard;
 {$mode objfpc}{$H+}
 {$modeswitch class-}
 {$modeswitch exceptions-}
 {$modeswitch result}
 {$modeswitch defaultparameters}
-
-interface
 
 type
     { Result of Confirmation() overloads. }

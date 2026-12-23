@@ -1,10 +1,7 @@
-{$I base.inc}
+unit small.base;
+interface
 
-resourcestring
-	NOT_OK_RESULT    = 'Result is NOT OK!';
-	NOT_ERROR_RESULT = 'Result IS fine!';
-    NOT_IMPLEMENTED  = 'This feature is not implemented and may not be.';
-    MARKED_AS_TODO   = 'This feature may be implememted in the future. Please wait and/or check for new updates.';
+{$I base.inc}
 
 implementation
 
@@ -118,6 +115,10 @@ begin
         Result := trueVal
     else
         Result := falseVal;
+    {$if FPC_FULLVERSION >= 30301}
+        {$hint There is ternary operator available.
+               Unless you want to maintain FPC compatibility, use that.}
+    {$endif}
 end;
 
 procedure TODO;
@@ -148,7 +149,7 @@ end;
 
 function IsTextFileModeMatches(var f: TextFile; const m: longint): bool;
 begin
-    return(TTextRec(Output).Mode = m);
+    return(TTextRec(f).Mode = m);
 end;
 
 function IsTextFileOpen(var f: TextFile): bool;

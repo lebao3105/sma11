@@ -1,3 +1,6 @@
+unit small.regex;
+
+interface
 {$I regex.inc}
 
 implementation

@@ -1,9 +1,6 @@
-unit small.regex;
-
+{< Helper functions for regular expressions.}
 {$modeswitch result}
 {$modeswitch defaultparameters}
-
-interface
 
 uses
     small.base,

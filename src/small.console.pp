@@ -1,3 +1,6 @@
+unit small.console;
+
+interface
 {$I console.inc}
 
 implementation

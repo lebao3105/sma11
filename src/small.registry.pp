@@ -1,7 +1,6 @@
-{ ALLOW windows msys mingw }
-{$ifndef WINDOWS}
-    {$fatal This unit does not support non-Windows}
-{$endif}
+unit small.registry;
+
+interface
 {$I registry.inc}
 
 implementation

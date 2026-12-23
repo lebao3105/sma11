@@ -248,7 +248,9 @@ begin
     return(resp);
 end;
 {$else}
+{$push}{$warn 5033 off} // result not set
 begin
     FatalAndTerminate(1, OPT_PAIR_NO_SUPPORT);
 end;
+{$pop}
 {$endif}

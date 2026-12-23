@@ -1,4 +1,3 @@
-unit small.getopts;
 {<
     This file is part of the Free Pascal run time library and the sma11 library.
 
@@ -25,8 +24,6 @@ unit small.getopts;
 {$ifdef NO_PROG}
 {$warning NO_PROG is defined, which is used to generate resource strings only!}
 {$endif}
-
-interface
 
 uses
     small.base

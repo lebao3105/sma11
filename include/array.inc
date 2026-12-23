@@ -1,4 +1,3 @@
-unit small.arr;
 {< Helper functions for arrays.}
 {$if FPC_FULLVERSION >= 30301}
     {$modeswitch functionreferences}
@@ -7,8 +6,6 @@ unit small.arr;
 {$modeswitch result}
 {$modeswitch advancedRecords}
 {$modeswitch defaultparameters}
-
-interface
 
 type
     generic TArray<T> = array of T;

@@ -1,3 +1,6 @@
+unit small.keyboard;
+
+interface
 {$I keyboard.inc}
 
 implementation

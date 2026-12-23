@@ -1,11 +1,8 @@
-unit small.algorithms;
 {< Sort, search etc algorithms. To compare array items,
    comparison operators must be implemented. }
 {$modeswitch result}
 {$modeswitch advancedrecords}
 {$modeswitch class}
-
-interface
 
 uses small.arr;
 
@@ -35,7 +32,7 @@ type
         private
             _current: T;
             firstTimeMoving: bool;
-        
+
         public
             startPoint, finishPoint, moveStep: T;
 

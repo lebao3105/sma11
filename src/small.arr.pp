@@ -1,3 +1,7 @@
+unit small.arr;
+
+interface
+
 {$I array.inc}
 
 resourcestring

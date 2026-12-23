@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<project>
+    <name>sma11</name>
+    <version>1.0.0</version>
+    <author>lebao3105</author>
+    <license>MIT</license>
+
+    <build>
+        <projectType>library</projectType>
+        <sourceDirectory>src</sourceDirectory>
+        <outputDirectory>target</outputDirectory>
+
+        <unitPaths>
+            <path condition="UNIX">unix</path>
+            <path condition="WINDOWS">win</path>
+            <path>getopts</path>
+        </unitPaths>
+
+        <compilerOptions>
+            <option>@build-aux/cc.cfg</option>
+        </compilerOptions>
+
+        <defines>
+            <define>NO_PROG</define>
+        </defines>
+
+        <includePaths>
+            <path>include</path>
+        </includePaths>
+
+        <bootstrapExclude>
+            <unit>small.i18n</unit>
+            <unit condition="UNIX">small.registry</unit>
+        </bootstrapExclude>
+    </build>
+
+    <compilers>
+        <compiler>
+            <name>fpc</name>
+            <minimumVersion>3.2.2</minimumVersion>
+        </compiler>
+    </compilers>
+
+    <profiles>
+        <profile>
+            <id>use-vt-seq</id>
+            <defines>
+                <define>USE_VT_SEQ</define>
+            </defines>
+        </profile>
+    </profiles>
+</project>

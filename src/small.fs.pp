@@ -1,3 +1,6 @@
+unit small.fs;
+
+interface
 {$I fs.inc}
 
 implementation

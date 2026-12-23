@@ -1,12 +1,9 @@
-unit small.registry;
 {<A wrapper of Windows's registry system.}
 {$ifndef WINDOWS}
 {$fatal This unit is made for Windows}
 {$endif}
 
 {$modeswitch defaultparameters}
-
-interface
 
 uses Windows;
 

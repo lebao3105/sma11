@@ -1,4 +1,3 @@
-unit small.fs;
 {<
     File system-related tasks:
     * Iterate directories
@@ -11,8 +10,6 @@ unit small.fs;
 {$modeSwitch advancedRecords}
 {$modeswitch defaultparameters}
 // {$scopedenums on}
-
-interface
 
 uses
 {$ifdef UNIX}

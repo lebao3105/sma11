@@ -1,3 +1,6 @@
+unit small.getopts;
+
+interface
 {$I getopts.inc}
 
 implementation

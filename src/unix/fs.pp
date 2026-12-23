@@ -77,7 +77,7 @@ constructor TDirEnumerator.Create(path: string);
 begin
     target := path;
     dir := fpOpenDir(target);
-    Assert(dir <> nil, Format('opendir() failed: %d', [ fpgeterrno ]));
+    Assert(dir <> nil, Format('opendir() failed: %s', [ GetLastStrErrno ]));
 end;
 
 destructor TDirEnumerator.Destroy;

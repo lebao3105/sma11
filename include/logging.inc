@@ -1,4 +1,3 @@
-unit small.logging;
 {< As the name suggests, logging functions.
    For now only stdout and stderr are used as output streams. }
 
@@ -6,9 +5,6 @@ unit small.logging;
 {$h+}
 {$modeswitch class-}
 {$modeswitch exceptions-}
-{$scopedenums on}
-
-interface
 
 var
     { Print a new line after a small.logging function call. }
