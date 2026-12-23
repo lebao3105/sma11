@@ -55,7 +55,7 @@ end;
 
 class operator TResult.:=(val: E): specialize TResult<T, E>;
 begin
-    Result := Ok(val);
+    Result := Err(val);
 end;
 
 class operator TResult.Explicit(val: E): specialize TResult<T, E>;
