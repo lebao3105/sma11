@@ -1,9 +1,8 @@
-local buildaux = os.projectdir() .. "/build-aux/"
+local buildaux <const> = os.projectdir() .. "/build-aux/"
 
 add_moduledirs(buildaux .. "utils")
 add_repositories("3rd 3rdparty", { rootdir = buildaux })
 add_imports("miscs", "targets")
-add_requires("gettext", { optional = true })
 includes(buildaux .. "options.lua", "options.lua")
 
 for _, p in ipairs(os.files("src/*")) do
