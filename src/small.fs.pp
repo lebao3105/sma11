@@ -27,7 +27,7 @@ begin
     Update(path);
 end;
 
-class operator TPathEnumerator.in(const s: TPathEnumerator; const component: string): bool;
+class operator TPathEnumerator.in(const component: string; const s: TPathEnumerator): bool;
 begin
     return(component in s.splits);
 end;

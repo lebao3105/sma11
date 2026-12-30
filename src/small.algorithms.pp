@@ -62,7 +62,7 @@ begin
     enumer.firstTimeMoving := false;
 end;
 
-class operator TRange.in(const r: specialize TRange<T>; const i: T): bool;
+class operator TRange.in(const i: T; const r: specialize TRange<T>): bool;
 begin
     return((i >= r.enumer.startPoint) and (i <= r.enumer.finishPoint));
 end;

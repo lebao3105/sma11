@@ -72,7 +72,7 @@ type
 
    	public
    	    constructor Create(const path: string);
-        class operator in(const s: TPathEnumerator; const component: string): bool;
+        class operator in(const component: string; const s: TPathEnumerator): bool;
 
         function GetCurrent: string;
         function MoveNext: bool;

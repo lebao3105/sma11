@@ -24,8 +24,8 @@ generic procedure ArraySelectionSort<T>(arr: specialize TArray<T>);
 
 {$region Ranges}
 type
-    // Python-like range object.
-    // For easy usage, check range() and rangeExclusive().
+    { Python-like range object.
+      For easy usage, check range() and rangeExclusive(). }
     generic TRange<T> = record
     private type
         EnumeratorImpl = record
@@ -48,7 +48,7 @@ type
 
     public
         constructor Create(const start, finish: T; const step: T);
-        class operator in(const r: specialize TRange<T>; const i: T): bool;
+        class operator in(const i: T; const r: specialize TRange<T>): bool;
         function GetEnumerator: EnumeratorImpl;
     end;
 
