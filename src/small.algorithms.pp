@@ -55,16 +55,19 @@ end;
 {$region TRange}
 constructor TRange.Create(const start, finish: T; const step: T);
 begin
-    enumer.Current := start;
-    enumer.startPoint := start;
-    enumer.finishPoint := finish;
-    enumer.moveStep := step;
-    enumer.firstTimeMoving := false;
+    with enumer do begin
+        Current := start;
+        startPoint := start;
+        finishPoint := finish;
+        moveStep := step;
+        firstTimeMoving := false;
+    end;
 end;
 
 class operator TRange.in(const i: T; const r: specialize TRange<T>): bool;
 begin
-    return((i >= r.enumer.startPoint) and (i <= r.enumer.finishPoint));
+    return((i >= r.enumer.startPoint) and (i <= r.enumer.finishPoint) and
+           ((i - r.enumer.startPoint) mod r.enumer.moveStep = 0));
 end;
 
 function TRange.GetEnumerator: EnumeratorImpl;

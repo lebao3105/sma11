@@ -47,7 +47,10 @@ type
         enumer: EnumeratorImpl;
 
     public
+        { Constructor. }
         constructor Create(const start, finish: T; const step: T);
+
+        { Checks if i is in the range, step-aware. }
         class operator in(const i: T; const r: specialize TRange<T>): bool;
         function GetEnumerator: EnumeratorImpl;
     end;
