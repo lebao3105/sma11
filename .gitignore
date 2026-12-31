@@ -1,4 +1,6 @@
 test*
+!tests
+
 *.exe
 *.o
 *.ppu
