@@ -18,3 +18,8 @@ if is_plat("windows") then
         )
         set_default(false)
 end
+
+option("use-fpctest")
+    set_showmenu(true)
+    set_description("Use FPCTest (which comes with FPC) as the test framework")
+    set_default(true)

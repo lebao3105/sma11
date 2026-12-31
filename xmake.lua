@@ -75,7 +75,7 @@ for _, p in ipairs(os.dirs("examples/*")) do
         add_files(src)
         add_includedirs(p)
         add_deps("small." .. name)
-        set_basename(name)
+        set_basename("example." .. name)
         set_toolchains("fpc-nolibc")
         set_group("examples")
 
@@ -85,5 +85,17 @@ for _, p in ipairs(os.dirs("examples/*")) do
 
     ::continue::
 end
+
+target("test")
+    add_files("tests/tester.pp")
+    set_toolchains("fpc-nolibc")
+
+    on_load(function (target)
+        targets.on_target_load(target)
+        target:add("pcflags", "@tests/cc.cfg")
+        if has_config("use-fpctest") and get_config("use-fpctest") then
+            target:add("pcflags", "-dFPCTEST")
+        end
+    end)
 
 includes(buildaux .. "tasks/docs", buildaux .. "tasks/i18n")

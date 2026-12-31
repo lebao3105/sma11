@@ -1,0 +1,11 @@
+# sma11 supports testing using both fptest and fpctest (notice the 'c')
+# For fptest, requires manual cloning
+fptest/
+## Unused
+fptest.ini
+
+# Test outputs
+*.xml
+
+!tester.pp
+!testclass.pp
