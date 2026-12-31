@@ -81,6 +81,18 @@ end;
 
 { TOptional }
 
+constructor TOptional.Create(const v: T);
+begin
+    IsValueSet := true;
+    Value := v;
+end;
+
+procedure TOptional.Clear;
+begin
+    IsValueSet := false;
+    Value := Default(T);
+end;
+
 function TOptional.HasValue: bool; inline;
 begin
     HasValue := IsValueSet;

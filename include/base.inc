@@ -44,6 +44,13 @@ type
 		Value: T;
 
 	public
+		constructor Create(const v: T);
+
+		{ Clears the TOptional.
+		  Actually, the internal value is set to Default(T), that is,
+		  the default value presentation of T. }
+		procedure Clear;
+
 		function HasValue: bool; inline;
     	class operator :=(right: specialize TOptional<T>) Res: T;
         class operator Explicit(right: specialize TOptional<T>) Res: T;
