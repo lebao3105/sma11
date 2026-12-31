@@ -92,4 +92,12 @@ begin
             specialize ArrayAppend<T>(Result, item);
 end;
 
+generic function ArrayTakeIfIndex<T>(const arr: specialize TArray<T>; const func: specialize FArrayTakeIfIndexCallback<T>): specialize TArray<T>;
+var i: sizeint;
+begin
+    for i := Low(arr) to High(arr) do
+        if func(i, arr[i]) then
+            specialize ArrayAppend<T>(Result, arr[i]);
+end;
+
 end.

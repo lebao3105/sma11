@@ -81,6 +81,9 @@ begin
     {$ifdef FPCTEST}
     if GetTestRegistry.CountTestCases = 0 then
         NameHandler('all');
+    
+    if not Assigned(resultWriter) then
+        resultWriter := TJUnitResultsWriter.Create(nil);
 
     result := TTestResult.Create;
     resultWriter.FileName := outFile;

@@ -1,13 +1,15 @@
 program example;
 {$COPERATORS ON} // required for +=, -= etc (not all known C operators are available here)
 
+uses small.fs;
+
 var p: TFSProperties;
     c: string;
 
 begin
     if ParamCount <> 1 then begin
         writeln('What folder to open?');
-        exit(1);
+        halt(1);
     end;
 
     p := TFSProperties.Create(ParamStr(1));

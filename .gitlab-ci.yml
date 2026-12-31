@@ -13,6 +13,7 @@ workflow:
 stages:
   - docs
   - build
+  - test
 
 before_script:
   - apt update
@@ -63,3 +64,15 @@ package:
     paths:
       # .tar and/or .tar.gz
       - sma11-*.tar*
+
+make-tests:
+  stage: test
+  script:
+    - fpc tests/tester.pp @build-aux/cc.cfg @tests/cc.cfg -dFPCTEST
+    - tests/tester --output=report.xml
+  artifacts:
+    when: always
+    paths:
+      - report.xml
+    reports:
+      junit: report.xml

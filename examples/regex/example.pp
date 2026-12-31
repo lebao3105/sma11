@@ -30,7 +30,7 @@ begin
         halt(1);
     end;
 
-    RegexSetModifers(ParamStr(1));
+    RegexSetModifiers(ParamStr(1));
     for i := 1 to ParamCount do
     begin
         if ParamStr(i) = '--' then begin
@@ -49,7 +49,8 @@ begin
             continue;
         end;
 
-        writeln(ParamStr(i) + ' => ' + Stringize(RegexGetMatches(ParamStr(i))));
+        writeln(ParamStr(i) + ' => ');
+        Stringize(RegexGetMatches(ParamStr(i)));
     end;
 
     if termIdx = 0 then begin

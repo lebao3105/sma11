@@ -7,7 +7,7 @@ program example;
 
 uses
     small.getopts, // argument parser
-    i18n
+    small.i18n
     ;
 
 var

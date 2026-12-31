@@ -35,7 +35,7 @@ begin
 end;
 {$pop}
 
-function RegexGetMatch(const idx: int = 0): string;
+function RegexGetMatch(const idx: int): string;
 begin
 	Result := Regexer.Match[idx];
 end;

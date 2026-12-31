@@ -1,6 +1,6 @@
 program example;
 
-uses small.arr, sysutils;
+uses small.arr, small.algorithms, sysutils;
 
 procedure AFE(character: char);
 begin

@@ -34,16 +34,16 @@ type
 
 	{ Enum of file system entity types. }
 	EFSEntityKind = (
-	    NormalFile = 0,
-		Folder,
-		Symlink,
-		Pipe,
-	    Socket,
-		Block,
-		CharDev,
-		Door,
-	    StatFailure,
-        Unknown
+	    NORMALFILE = 0,
+		FOLDER,
+		SYMLINK,
+		PIPE,
+	    SOCKET,
+		BLOCK,
+		CHARDEV,
+		DOOR,
+	    STATFAILURE,
+        UNKNOWN
 	);
 
 	{ Path component enumerator.

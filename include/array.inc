@@ -9,11 +9,14 @@
 
 type
     generic TArray<T> = array of T;
+
     generic FArrayForEachCallback<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} function(item: T): bool;
     generic FArrayForEachIndexCallback<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} function(const index: sizeint; item: T): bool;
     generic FArrayForEachCallbackSimple<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} procedure(item: T);
     generic FArrayForEachIndexCallbackSimple<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} procedure(const index: sizeint; item: T);
+
     generic FArrayTakeIfCallback<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} function(const item: T): bool;
+    generic FArrayTakeIfIndexCallback<T> = {$ifdef HAS_FN_REFERENCES}reference to{$endif} function(const index: sizeint; const item: T): bool;
 
     {
         IEnumerator implementation for raw arrays, used in structures.
@@ -83,4 +86,12 @@ generic procedure ArrayForEachIndex<T>(
 generic function ArrayGetFromEnd<T>(const arr: specialize TArray<T>; const idx: sizeint): T;
 
 { Creates an array of T with items from arr that satisfies func. }
-generic function ArrayTakeIf<T>(const arr: specialize TArray<T>; const func: specialize FArrayTakeIfCallback<T>): specialize TArray<T>;
+generic function ArrayTakeIf<T>(
+    const arr: specialize TArray<T>;
+    const func: specialize FArrayTakeIfCallback<T>
+): specialize TArray<T>;
+
+generic function ArrayTakeIfIndex<T>(
+    const arr: specialize TArray<T>;
+    const func: specialize FArrayTakeIfIndexCallback<T>
+): specialize TArray<T>;
